@@ -68,6 +68,3 @@ flowchart TD
 ## Reuse
 
 Import the scenario into Make, then replace the placeholders: the Airtable base and table, the field IDs, the Slack channel, the owner email, the company name, and the Gemini and Groq connections.
-## Reuse
-
-Import the scenario into Make, then replace the placeholders: the Airtable base and table, the field IDs, the Slack channel, the owner email, the company name, and the Gemini and Groq connections.
