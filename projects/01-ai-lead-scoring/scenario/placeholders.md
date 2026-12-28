@@ -26,7 +26,7 @@ Replace each placeholder with your own value before running the scenario in Make
 
 ## Setup order
 
-1. Import `lead_qualification_blueprint.json` into a new Make scenario.
+1. Import `scenario-export.json` into a new Make scenario.
 2. Create the Custom webhook in module 1 and copy its URL.
 3. Connect Airtable, Gmail, Slack and Google Gemini. Select your connection in each module (the placeholder connection IDs will be flagged).
 4. Create a Groq connection with your API key.
