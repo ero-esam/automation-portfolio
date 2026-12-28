@@ -47,6 +47,13 @@ flowchart TD
 - [docs/](docs/): a summary and a screenshots document for each test
 - [evidence/](evidence/): screenshots and the link to the raw recording
 
+## Full documentation
+
+- [Project documentation (PDF)](overview/Project_Documentation.pdf)
+- [Demonstration recording: timestamps (PDF)](evidence/Video_Timestamps.pdf)
+
+![Full workflow](overview/Workflow_FullScenario.png)
+
 ## Limitations
 
 - Deduplication compares the email, then the latest message. A hash of normalised email and message would also catch older repeats. It is planned but not built.
@@ -59,11 +66,12 @@ flowchart TD
 
 | Path | Contents |
 |---|---|
+| `overview/` | Full project documentation and the workflow screenshot |
 | `scenario/scenario-export.json` | Make blueprint, with secrets removed |
 | `tests/TESTS.md` | Test cases |
 | `tests/TEST_RESULTS.md` | Results for each test |
 | `docs/` | Summary and screenshots document for each test |
-| `evidence/` | Screenshots and the video link |
+| `evidence/` | Screenshots, the recording link and the timestamps PDF |
 
 ## Reuse
 
