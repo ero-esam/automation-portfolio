@@ -68,6 +68,7 @@ flowchart TD
 |---|---|
 | `overview/` | Full project documentation and the workflow screenshot |
 | `scenario/scenario-export.json` | Make blueprint, with secrets removed |
+| `scenario/placeholders.md` | The values to replace before importing the scenario |
 | `tests/TESTS.md` | Test cases |
 | `tests/TEST_RESULTS.md` | Results for each test |
 | `docs/` | Summary and screenshots document for each test |
