@@ -10,9 +10,9 @@ Screenshots for test 04 (fallback, Premium). They are stored in `../../evidence/
 | 4 | [GroqPremium_Make_SetVariables.png](../../evidence/GroqPremium/GroqPremium_Make_SetVariables.png) | The score and summary stored by Set Variables |
 | 5 | [GroqPremium_Make_InternalEmailModule.png](../../evidence/GroqPremium/GroqPremium_Make_InternalEmailModule.png) | The internal alert email module |
 | 6 | [GroqPremium_Make_ClientEmailModule.png](../../evidence/GroqPremium/GroqPremium_Make_ClientEmailModule.png) | The client Premium email module |
-| 7 | [GroqPremium_Make_SlackModule.png](../../evidence/GroqPremium/GroqPremium_Make_SlackModule.png) | The Slack alert module |
+| 7 | [GroqPremium_Make_SlackModule.png](../../evidence/GroqPremium/GroqPremium_Make_SlackModule.png) | The Slack alert module in Make |
 | 8 | [GroqPremium_Gmail_ClientEmail.png](../../evidence/GroqPremium/GroqPremium_Gmail_ClientEmail.png) | The client Premium email |
 | 9 | [GroqPremium_Gmail_InternalEmail.png](../../evidence/GroqPremium/GroqPremium_Gmail_InternalEmail.png) | The internal alert email |
-| 10 | [GroqPremium_Slack_Channel.png](../../evidence/GroqPremium/GroqPremium_Slack_Channel.png) | The Slack alert in the channel |
+| 10 | [GroqPremium_Slack_Channel.png](../../evidence/GroqPremium/GroqPremium_Slack_Channel.png) | The Slack alert as it appears in the channel |
 | 11 | [GroqPremium_Airtable_LeadRow.png](../../evidence/GroqPremium/GroqPremium_Airtable_LeadRow.png) | The lead row in Airtable with tier Premium |
 | 12 | [GroqPremium_Hoppscotch_Request.png](../../evidence/GroqPremium/GroqPremium_Hoppscotch_Request.png) | The request sent to the webhook |
