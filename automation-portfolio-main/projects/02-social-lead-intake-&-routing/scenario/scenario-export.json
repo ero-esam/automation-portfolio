@@ -1,0 +1,3451 @@
+{
+  "name": "Social Lead Intake and Routing",
+  "flow": [
+    {
+      "id": 2,
+      "module": "gateway:CustomWebHook",
+      "version": 1,
+      "parameters": {
+        "hook": "<PUT_YOUR_WEBHOOK_ID>",
+        "maxResults": 1
+      },
+      "mapper": {},
+      "metadata": {
+        "designer": {
+          "x": 0,
+          "y": 900
+        },
+        "setupValidation": {
+          "result": {
+            "valid": true,
+            "fields": []
+          },
+          "version": 1,
+          "configuration": "4165c995468075fb"
+        },
+        "restore": {
+          "parameters": {
+            "hook": "<PUT_YOUR_WEBHOOK_ID>"
+          }
+        },
+        "parameters": [
+          {
+            "name": "hook",
+            "type": "hook:gateway-webhook",
+            "label": "Webhook",
+            "required": true
+          },
+          {
+            "name": "maxResults",
+            "type": "number",
+            "label": "Maximum number of results"
+          }
+        ]
+      }
+    },
+    {
+      "id": 33,
+      "module": "builtin:BasicRouter",
+      "version": 1,
+      "mapper": null,
+      "metadata": {
+        "designer": {
+          "x": 324,
+          "y": 908
+        }
+      },
+      "routes": [
+        {
+          "flow": [
+            {
+              "id": 6,
+              "module": "airtable:ActionSearchRecords",
+              "version": 3,
+              "parameters": {},
+              "filter": {
+                "name": "Valid email",
+                "conditions": [
+                  [
+                    {
+                      "a": "{{lower(trim(2.email))}}",
+                      "b": "^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$",
+                      "o": "text:pattern"
+                    },
+                    {
+                      "a": "{{length(trim(2.request))}}",
+                      "b": "9",
+                      "o": "number:greater"
+                    }
+                  ]
+                ]
+              },
+              "mapper": {
+                "base": "<PUT_YOUR_AIRTABLE_BASE_ID>",
+                "table": "<PUT_YOUR_AIRTABLE_TABLE_ID>",
+                "fields": [
+                  "email"
+                ],
+                "formula": "LOWER(TRIM({Email})) = \"{{lower(trim(2.email))}}\"",
+                "maxRecords": "1",
+                "useColumnId": false,
+                "formulaField": "formula"
+              },
+              "metadata": {
+                "designer": {
+                  "x": 624,
+                  "y": 608
+                },
+                "setupValidation": {
+                  "result": {
+                    "valid": true,
+                    "fields": []
+                  },
+                  "version": 1,
+                  "configuration": "b6c6e012fdf3f11"
+                },
+                "restore": {
+                  "expect": {
+                    "base": {
+                      "mode": "chose",
+                      "label": "leads workflow N 1"
+                    },
+                    "sort": {
+                      "mode": "chose"
+                    },
+                    "view": {
+                      "mode": "chose",
+                      "label": "Empty"
+                    },
+                    "table": {
+                      "mode": "chose",
+                      "label": "Table 1"
+                    },
+                    "fields": {
+                      "mode": "chose",
+                      "label": [
+                        "email"
+                      ]
+                    },
+                    "useColumnId": {
+                      "mode": "chose"
+                    },
+                    "formulaField": {
+                      "mode": "chose",
+                      "label": "Airtable formula"
+                    }
+                  },
+                  "parameters": {}
+                },
+                "parameters": [
+                  {
+                    "name": "__IMTCONN__",
+                    "type": "account:airtable3,airtable2",
+                    "label": "Connection",
+                    "required": true
+                  }
+                ],
+                "expect": [
+                  {
+                    "name": "base",
+                    "type": "select",
+                    "label": "Base",
+                    "required": true
+                  },
+                  {
+                    "name": "useColumnId",
+                    "type": "boolean",
+                    "label": "Use column ID",
+                    "required": true
+                  },
+                  {
+                    "name": "table",
+                    "type": "select",
+                    "label": "Table",
+                    "required": true
+                  },
+                  {
+                    "name": "maxRecords",
+                    "type": "integer",
+                    "label": "Limit"
+                  },
+                  {
+                    "name": "sort",
+                    "spec": [
+                      {
+                        "name": "field",
+                        "type": "select",
+                        "label": "Field",
+                        "dynamic": true,
+                        "options": []
+                      },
+                      {
+                        "name": "direction",
+                        "type": "select",
+                        "label": "Direction",
+                        "options": [
+                          {
+                            "label": "Descending",
+                            "value": "desc"
+                          },
+                          {
+                            "label": "Ascending",
+                            "value": "asc"
+                          }
+                        ]
+                      }
+                    ],
+                    "type": "array",
+                    "label": "Sort"
+                  },
+                  {
+                    "name": "view",
+                    "type": "select",
+                    "label": "View"
+                  },
+                  {
+                    "name": "fields",
+                    "type": "select",
+                    "label": "Output fields",
+                    "multiple": true
+                  },
+                  {
+                    "name": "formulaField",
+                    "type": "select",
+                    "label": "Filter type",
+                    "validate": {
+                      "enum": [
+                        "formula",
+                        "simpleFilter"
+                      ]
+                    }
+                  },
+                  {
+                    "name": "formula",
+                    "type": "text",
+                    "label": "Formula"
+                  }
+                ],
+                "interface": [
+                  {
+                    "name": "__IMTLENGTH__",
+                    "type": "uinteger",
+                    "label": "Total number of bundles"
+                  },
+                  {
+                    "name": "__IMTINDEX__",
+                    "type": "uinteger",
+                    "label": "Bundle order position"
+                  },
+                  {
+                    "name": "id",
+                    "type": "text",
+                    "label": "ID"
+                  },
+                  {
+                    "name": "createdTime",
+                    "type": "date",
+                    "label": "Created time"
+                  },
+                  {
+                    "name": "email",
+                    "type": "text",
+                    "label": "email"
+                  }
+                ]
+              },
+              "onerror": [
+                {
+                  "id": 27,
+                  "module": "builtin:Break",
+                  "version": 1,
+                  "parameters": {},
+                  "mapper": {
+                    "count": "3",
+                    "retry": true,
+                    "interval": "1"
+                  },
+                  "metadata": {
+                    "designer": {
+                      "x": 798,
+                      "y": 369
+                    },
+                    "setupValidation": {
+                      "result": {
+                        "valid": true,
+                        "fields": []
+                      },
+                      "version": 1,
+                      "configuration": "325dc316fc07dabd"
+                    },
+                    "restore": {
+                      "expect": {
+                        "retry": {
+                          "mode": "chose"
+                        }
+                      }
+                    },
+                    "expect": [
+                      {
+                        "name": "retry",
+                        "type": "boolean",
+                        "label": "Retry automatically",
+                        "required": true
+                      },
+                      {
+                        "name": "count",
+                        "type": "uinteger",
+                        "label": "Number of retries",
+                        "required": true,
+                        "validate": {
+                          "max": 10000,
+                          "min": 1
+                        }
+                      },
+                      {
+                        "name": "interval",
+                        "type": "uinteger",
+                        "label": "Minutes between retries",
+                        "required": true,
+                        "validate": {
+                          "max": 44640,
+                          "min": 1
+                        }
+                      }
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "id": 7,
+              "module": "builtin:BasicRouter",
+              "version": 1,
+              "filter": null,
+              "mapper": null,
+              "metadata": {
+                "designer": {
+                  "x": 1023,
+                  "y": 598
+                }
+              },
+              "routes": [
+                {
+                  "flow": [
+                    {
+                      "id": 3,
+                      "module": "airtable:ActionCreateRecord",
+                      "version": 3,
+                      "parameters": {},
+                      "filter": {
+                        "name": "new lead",
+                        "conditions": [
+                          [
+                            {
+                              "a": "{{6.`__IMTLENGTH__`}}",
+                              "b": "0",
+                              "o": "number:equal"
+                            }
+                          ]
+                        ]
+                      },
+                      "mapper": {
+                        "base": "<PUT_YOUR_AIRTABLE_BASE_ID>",
+                        "table": "<PUT_YOUR_AIRTABLE_TABLE_ID>",
+                        "record": {
+                          "<PUT_FIELD_ID_STATUS>": "New",
+                          "<PUT_FIELD_ID_MESSAGE>": "{{2.request}}",
+                          "<PUT_FIELD_ID_DATE_RECEIVED>": "{{now}}",
+                          "<PUT_FIELD_ID_EMAIL>": "{{lower(trim(2.email))}}",
+                          "<PUT_FIELD_ID_SOURCE>": "{{if(lower(2.source) = \"instagram\"; \"Instagram\"; \"Facebook\")}}",
+                          "<PUT_FIELD_ID_SERVICE_INTEREST>": "{{2.service_interest}}",
+                          "<PUT_FIELD_ID_FULL_NAME>": "{{2.full_name}}",
+                          "<PUT_FIELD_ID_PHONE>": "{{2.phone_number}}"
+                        },
+                        "typecast": false,
+                        "useColumnId": false
+                      },
+                      "metadata": {
+                        "designer": {
+                          "x": 1346,
+                          "y": 347
+                        },
+                        "setupValidation": {
+                          "result": {
+                            "valid": true,
+                            "fields": []
+                          },
+                          "version": 1,
+                          "configuration": "39c9f2a5ba2d2bb"
+                        },
+                        "restore": {
+                          "expect": {
+                            "base": {
+                              "label": "leads workflow N 1"
+                            },
+                            "table": {
+                              "label": "Table 1",
+                              "nested": [
+                                {
+                                  "name": "record",
+                                  "spec": [
+                                    {
+                                      "name": "<PUT_FIELD_ID_FULL_NAME>",
+                                      "type": "text",
+                                      "label": "full name"
+                                    },
+                                    {
+                                      "name": "<PUT_FIELD_ID_EMAIL>",
+                                      "type": "text",
+                                      "label": "email"
+                                    },
+                                    {
+                                      "name": "<PUT_FIELD_ID_PHONE>",
+                                      "type": "text",
+                                      "label": "phone"
+                                    },
+                                    {
+                                      "mode": "edit",
+                                      "name": "<PUT_FIELD_ID_SOURCE>",
+                                      "type": "select",
+                                      "label": "source",
+                                      "dynamic": true,
+                                      "options": [
+                                        {
+                                          "label": "Facebook",
+                                          "value": "Facebook"
+                                        },
+                                        {
+                                          "label": "Instagram",
+                                          "value": "Instagram"
+                                        }
+                                      ],
+                                      "validate": false
+                                    },
+                                    {
+                                      "name": "<PUT_FIELD_ID_DATE_RECEIVED>",
+                                      "time": false,
+                                      "type": "date",
+                                      "label": "date received"
+                                    },
+                                    {
+                                      "name": "<PUT_FIELD_ID_FOLLOW_UP_SENT>",
+                                      "type": "boolean",
+                                      "label": "Follow-up Sent"
+                                    },
+                                    {
+                                      "name": "<PUT_FIELD_ID_STATUS>",
+                                      "type": "text",
+                                      "label": "Status"
+                                    },
+                                    {
+                                      "mode": "edit",
+                                      "name": "<PUT_FIELD_ID_SERVICE_INTEREST>",
+                                      "type": "select",
+                                      "label": "service interest",
+                                      "dynamic": true,
+                                      "options": [
+                                        {
+                                          "label": "Consultation",
+                                          "value": "Consultation"
+                                        },
+                                        {
+                                          "label": "pricing inquiry",
+                                          "value": "pricing inquiry"
+                                        },
+                                        {
+                                          "label": "product demo",
+                                          "value": "product demo"
+                                        },
+                                        {
+                                          "label": "general question",
+                                          "value": "general question"
+                                        },
+                                        {
+                                          "label": "service quote",
+                                          "value": "service quote"
+                                        }
+                                      ],
+                                      "validate": false
+                                    },
+                                    {
+                                      "name": "<PUT_FIELD_ID_MESSAGE>",
+                                      "type": "text",
+                                      "label": "request",
+                                      "multiline": true
+                                    }
+                                  ],
+                                  "type": "collection",
+                                  "label": "Record"
+                                }
+                              ]
+                            },
+                            "record": {
+                              "nested": {
+                                "<PUT_FIELD_ID_SOURCE>": {
+                                  "mode": "edit"
+                                },
+                                "<PUT_FIELD_ID_FOLLOW_UP_SENT>": {
+                                  "mode": "chose"
+                                },
+                                "<PUT_FIELD_ID_SERVICE_INTEREST>": {
+                                  "mode": "edit"
+                                }
+                              }
+                            },
+                            "typecast": {
+                              "mode": "chose"
+                            },
+                            "useColumnId": {
+                              "mode": "chose"
+                            }
+                          },
+                          "parameters": {}
+                        },
+                        "parameters": [
+                          {
+                            "name": "__IMTCONN__",
+                            "type": "account:airtable3,airtable2",
+                            "label": "Connection",
+                            "required": true
+                          }
+                        ],
+                        "expect": [
+                          {
+                            "name": "base",
+                            "type": "select",
+                            "label": "Base",
+                            "required": true
+                          },
+                          {
+                            "name": "typecast",
+                            "type": "boolean",
+                            "label": "Smart links",
+                            "required": true
+                          },
+                          {
+                            "name": "useColumnId",
+                            "type": "boolean",
+                            "label": "Use column ID",
+                            "required": true
+                          },
+                          {
+                            "name": "table",
+                            "type": "select",
+                            "label": "Table",
+                            "required": true
+                          },
+                          {
+                            "name": "record",
+                            "spec": [
+                              {
+                                "name": "<PUT_FIELD_ID_FULL_NAME>",
+                                "type": "text",
+                                "label": "full name"
+                              },
+                              {
+                                "name": "<PUT_FIELD_ID_EMAIL>",
+                                "type": "text",
+                                "label": "email"
+                              },
+                              {
+                                "name": "<PUT_FIELD_ID_PHONE>",
+                                "type": "text",
+                                "label": "phone"
+                              },
+                              {
+                                "mode": "edit",
+                                "name": "<PUT_FIELD_ID_SOURCE>",
+                                "type": "select",
+                                "label": "source"
+                              },
+                              {
+                                "name": "<PUT_FIELD_ID_DATE_RECEIVED>",
+                                "time": false,
+                                "type": "date",
+                                "label": "date received"
+                              },
+                              {
+                                "name": "<PUT_FIELD_ID_FOLLOW_UP_SENT>",
+                                "type": "boolean",
+                                "label": "Follow-up Sent"
+                              },
+                              {
+                                "name": "<PUT_FIELD_ID_STATUS>",
+                                "type": "text",
+                                "label": "Status"
+                              },
+                              {
+                                "mode": "edit",
+                                "name": "<PUT_FIELD_ID_SERVICE_INTEREST>",
+                                "type": "select",
+                                "label": "service interest"
+                              },
+                              {
+                                "name": "<PUT_FIELD_ID_MESSAGE>",
+                                "type": "text",
+                                "label": "request"
+                              }
+                            ],
+                            "type": "collection",
+                            "label": "Record"
+                          }
+                        ],
+                        "interface": [
+                          {
+                            "name": "id",
+                            "type": "text",
+                            "label": "ID"
+                          },
+                          {
+                            "name": "createdTime",
+                            "type": "date",
+                            "label": "Created time"
+                          },
+                          {
+                            "name": "full name",
+                            "type": "text",
+                            "label": "full name"
+                          },
+                          {
+                            "name": "email",
+                            "type": "text",
+                            "label": "email"
+                          },
+                          {
+                            "name": "phone",
+                            "type": "text",
+                            "label": "phone"
+                          },
+                          {
+                            "name": "source",
+                            "type": "text",
+                            "label": "source"
+                          },
+                          {
+                            "name": "date received",
+                            "time": false,
+                            "type": "date",
+                            "label": "date received"
+                          },
+                          {
+                            "name": "Follow-up Sent",
+                            "type": "boolean",
+                            "label": "Follow-up Sent"
+                          },
+                          {
+                            "name": "Status",
+                            "type": "text",
+                            "label": "Status"
+                          },
+                          {
+                            "name": "service interest",
+                            "type": "text",
+                            "label": "service interest"
+                          },
+                          {
+                            "name": "request",
+                            "type": "text",
+                            "label": "request",
+                            "multiline": true
+                          }
+                        ]
+                      },
+                      "onerror": [
+                        {
+                          "id": 19,
+                          "module": "builtin:Break",
+                          "version": 1,
+                          "parameters": {},
+                          "mapper": {
+                            "count": "3",
+                            "retry": true,
+                            "interval": "1"
+                          },
+                          "metadata": {
+                            "designer": {
+                              "x": 1525,
+                              "y": 104
+                            },
+                            "restore": {
+                              "expect": {
+                                "retry": {
+                                  "mode": "chose"
+                                }
+                              }
+                            },
+                            "expect": [
+                              {
+                                "name": "retry",
+                                "type": "boolean",
+                                "label": "Retry automatically",
+                                "required": true
+                              },
+                              {
+                                "name": "count",
+                                "type": "uinteger",
+                                "label": "Number of retries",
+                                "required": true,
+                                "validate": {
+                                  "max": 10000,
+                                  "min": 1
+                                }
+                              },
+                              {
+                                "name": "interval",
+                                "type": "uinteger",
+                                "label": "Minutes between retries",
+                                "required": true,
+                                "validate": {
+                                  "max": 44640,
+                                  "min": 1
+                                }
+                              }
+                            ]
+                          }
+                        }
+                      ]
+                    },
+                    {
+                      "id": 13,
+                      "module": "builtin:BasicRouter",
+                      "version": 1,
+                      "filter": null,
+                      "mapper": null,
+                      "metadata": {
+                        "designer": {
+                          "x": 1716,
+                          "y": 340
+                        }
+                      },
+                      "routes": [
+                        {
+                          "flow": [
+                            {
+                              "id": 16,
+                              "module": "google-email:sendAnEmail",
+                              "version": 4,
+                              "parameters": {},
+                              "filter": {
+                                "name": "high priority",
+                                "conditions": [
+                                  [
+                                    {
+                                      "a": "{{3.`service interest`}}",
+                                      "b": "Consultation",
+                                      "o": "text:equal:ci"
+                                    }
+                                  ]
+                                ]
+                              },
+                              "mapper": {
+                                "to": [
+                                  "{{3.email}}"
+                                ],
+                                "content": "<table width=\"100%\" cellpadding=\"0\" cellspacing=\"0\" style=\"background-color:#eef1f6;padding:28px 12px;font-family:Arial,sans-serif;\">\r\n  <tr>\r\n    <td align=\"center\">\r\n      <table width=\"540\" cellpadding=\"0\" cellspacing=\"0\" style=\"max-width:540px;width:100%;background-color:#ffffff;border:1px solid #d6dce8;border-radius:10px;overflow:hidden;\">\r\n        <tr>\r\n          <td style=\"background-color:#1e2761;padding:22px 28px;border-bottom:4px solid #e06d53;\">\r\n            <p style=\"margin:0 0 6px 0;font-size:11px;letter-spacing:1.4px;text-transform:uppercase;color:#ffd2c7;font-weight:700;\">\r\n              Priority Consultation\r\n            </p>\r\n            <h1 style=\"margin:0;font-size:22px;font-weight:700;line-height:1.3;color:#ffffff;\">\r\n              Let's get your consultation booked, {{3.`full name`}}.\r\n            </h1>\r\n          </td>\r\n        </tr>\r\n        <tr>\r\n          <td style=\"padding:26px 28px;font-size:15px;line-height:1.65;color:#1f2937;\">\r\n            <p style=\"margin:0 0 14px 0;\">\r\n              Hi {{3.`full name`}}, we flagged your <strong>{{3.`service interest`}}</strong> request as high priority so you aren't stuck waiting in a general queue.\r\n            </p>\r\n            <p style=\"margin:0 0 14px 0;\">\r\n              A specialist will reach out within the next few hours to lock in a session.\r\n            </p>\r\n            <table width=\"100%\" cellpadding=\"0\" cellspacing=\"0\" style=\"margin:16px 0;\">\r\n              <tr>\r\n                <td style=\"background-color:#f8fafc;border:1px solid #e2e8f0;border-radius:6px;padding:12px 14px;font-size:14px;color:#1f2937;\">\r\n                  <strong style=\"display:block;font-size:11px;letter-spacing:0.8px;text-transform:uppercase;color:#64748b;margin-bottom:4px;\">Your Request</strong>\r\n                  {{ifempty(trim(3.request); \"Provided on submission\")}}\r\n                </td>\r\n              </tr>\r\n            </table>\r\n            <table width=\"100%\" cellpadding=\"0\" cellspacing=\"0\" style=\"margin:18px 0;\">\r\n              <tr>\r\n                <td style=\"background-color:#fff5f2;border-left:3px solid #e06d53;padding:12px 16px;font-size:14px;color:#7c2d12;\">\r\n                  <strong>Fastest next step:</strong> Reply directly with 2–3 time windows that work for you this week, plus your main goal for the call.\r\n                </td>\r\n              </tr>\r\n            </table>\r\n            <p style=\"margin:18px 0 0 0;color:#111827;\">\r\n              Looking forward to speaking,<br>\r\n              <strong><PUT_YOUR_COMPANY_NAME></strong>\r\n            </p>\r\n          </td>\r\n        </tr>\r\n        <tr>\r\n          <td style=\"background-color:#f4f6fa;padding:12px 28px;font-size:11px;color:#64748b;\">\r\n            Priority routing enabled — routed to our consultation desk.\r\n          </td>\r\n        </tr>\r\n      </table>\r\n    </td>\r\n  </tr>\r\n</table>\r\n",
+                                "subject": "{{3.`full name`}}, let's set up your consultation",
+                                "bodyType": "rawHtml"
+                              },
+                              "metadata": {
+                                "designer": {
+                                  "x": 2091,
+                                  "y": 53
+                                },
+                                "setupValidation": {
+                                  "result": {
+                                    "valid": true,
+                                    "fields": []
+                                  },
+                                  "version": 1,
+                                  "configuration": "54447c811408cb76"
+                                },
+                                "restore": {
+                                  "expect": {
+                                    "cc": {
+                                      "mode": "chose"
+                                    },
+                                    "to": {
+                                      "mode": "chose",
+                                      "items": [
+                                        null
+                                      ]
+                                    },
+                                    "bcc": {
+                                      "mode": "chose"
+                                    },
+                                    "from": {
+                                      "mode": "chose"
+                                    },
+                                    "bodyType": {
+                                      "label": "Raw HTML"
+                                    },
+                                    "attachments": {
+                                      "mode": "chose"
+                                    },
+                                    "emailHeaders": {
+                                      "mode": "chose"
+                                    }
+                                  },
+                                  "parameters": {}
+                                },
+                                "parameters": [
+                                  {
+                                    "name": "__IMTCONN__",
+                                    "type": "account:google-email",
+                                    "label": "Connection",
+                                    "required": true
+                                  }
+                                ],
+                                "expect": [
+                                  {
+                                    "name": "to",
+                                    "spec": {
+                                      "name": "value",
+                                      "type": "email",
+                                      "label": "Recipient email address",
+                                      "required": true,
+                                      "validate": true
+                                    },
+                                    "type": "array",
+                                    "label": "To",
+                                    "required": true
+                                  },
+                                  {
+                                    "name": "subject",
+                                    "type": "text",
+                                    "label": "Subject"
+                                  },
+                                  {
+                                    "name": "bodyType",
+                                    "type": "select",
+                                    "label": "Body type",
+                                    "required": true,
+                                    "validate": {
+                                      "enum": [
+                                        "rawHtml",
+                                        "collection"
+                                      ]
+                                    }
+                                  },
+                                  {
+                                    "name": "attachments",
+                                    "spec": {
+                                      "name": "value",
+                                      "spec": [
+                                        {
+                                          "name": "filename",
+                                          "type": "filename",
+                                          "label": "File name",
+                                          "required": true,
+                                          "semantic": "file:name"
+                                        },
+                                        {
+                                          "name": "data",
+                                          "type": "buffer",
+                                          "label": "Data",
+                                          "required": true,
+                                          "semantic": "file:data"
+                                        }
+                                      ],
+                                      "type": "collection",
+                                      "label": "Attachment"
+                                    },
+                                    "type": "array",
+                                    "label": "Attachments"
+                                  },
+                                  {
+                                    "name": "from",
+                                    "type": "select",
+                                    "label": "From"
+                                  },
+                                  {
+                                    "name": "cc",
+                                    "spec": {
+                                      "name": "value",
+                                      "type": "email",
+                                      "label": "Recipient email address"
+                                    },
+                                    "type": "array",
+                                    "label": "CC recipients"
+                                  },
+                                  {
+                                    "name": "bcc",
+                                    "spec": {
+                                      "name": "value",
+                                      "type": "email",
+                                      "label": "Recipient email address"
+                                    },
+                                    "type": "array",
+                                    "label": "BCC recipients"
+                                  },
+                                  {
+                                    "name": "emailHeaders",
+                                    "spec": {
+                                      "name": "value",
+                                      "spec": [
+                                        {
+                                          "name": "key",
+                                          "type": "text",
+                                          "label": "Key",
+                                          "required": true
+                                        },
+                                        {
+                                          "name": "value",
+                                          "type": "text",
+                                          "label": "Value"
+                                        }
+                                      ],
+                                      "type": "collection",
+                                      "label": "Email header"
+                                    },
+                                    "type": "array",
+                                    "label": "Additional email headers"
+                                  },
+                                  {
+                                    "name": "content",
+                                    "type": "text",
+                                    "label": "Content"
+                                  }
+                                ]
+                              },
+                              "onerror": [
+                                {
+                                  "id": 17,
+                                  "module": "builtin:Break",
+                                  "version": 1,
+                                  "parameters": {},
+                                  "mapper": {
+                                    "count": "3",
+                                    "retry": true,
+                                    "interval": "1"
+                                  },
+                                  "metadata": {
+                                    "designer": {
+                                      "x": 2280,
+                                      "y": 278
+                                    },
+                                    "restore": {
+                                      "expect": {
+                                        "retry": {
+                                          "mode": "chose"
+                                        }
+                                      }
+                                    },
+                                    "expect": [
+                                      {
+                                        "name": "retry",
+                                        "type": "boolean",
+                                        "label": "Retry automatically",
+                                        "required": true
+                                      },
+                                      {
+                                        "name": "count",
+                                        "type": "uinteger",
+                                        "label": "Number of retries",
+                                        "required": true,
+                                        "validate": {
+                                          "max": 10000,
+                                          "min": 1
+                                        }
+                                      },
+                                      {
+                                        "name": "interval",
+                                        "type": "uinteger",
+                                        "label": "Minutes between retries",
+                                        "required": true,
+                                        "validate": {
+                                          "max": 44640,
+                                          "min": 1
+                                        }
+                                      }
+                                    ]
+                                  }
+                                }
+                              ]
+                            },
+                            {
+                              "id": 4,
+                              "module": "google-email:sendAnEmail",
+                              "version": 4,
+                              "parameters": {},
+                              "mapper": {
+                                "to": [
+                                  "<PUT_YOUR_EMAIL>"
+                                ],
+                                "content": "<table width=\"100%\" cellpadding=\"0\" cellspacing=\"0\" style=\"background-color:#eef0f3;padding:28px 12px;font-family:Segoe UI,Roboto,Arial,sans-serif;\">\r\n  <tr>\r\n    <td align=\"center\">\r\n      <table width=\"560\" cellpadding=\"0\" cellspacing=\"0\" style=\"max-width:560px;width:100%;background-color:#ffffff;border:1px solid #d8dde4;border-radius:10px;overflow:hidden;\">\r\n        <tr>\r\n          <td style=\"background-color:#181c22;padding:20px 24px;border-bottom:4px solid #d97706;\">\r\n            <table width=\"100%\" cellpadding=\"0\" cellspacing=\"0\">\r\n              <tr>\r\n                <td style=\"color:#f8fafc;font-size:17px;font-weight:700;letter-spacing:0.2px;\">\r\n                  High-Intent Lead Alert\r\n                </td>\r\n                <td align=\"right\">\r\n                  <span style=\"display:inline-block;background-color:#fef3c7;color:#92400e;font-size:11px;font-weight:700;padding:4px 10px;border-radius:999px;text-transform:uppercase;\">\r\n                    Consultation\r\n                  </span>\r\n                </td>\r\n              </tr>\r\n            </table>\r\n          </td>\r\n        </tr>\r\n        <tr>\r\n          <td style=\"padding:22px 24px;\">\r\n            <table width=\"100%\" cellpadding=\"0\" cellspacing=\"0\" style=\"border-collapse:collapse;font-size:14px;color:#1e293b;\">\r\n              <tr>\r\n                <td style=\"padding:10px 8px;border-bottom:1px solid #e2e8f0;color:#64748b;width:130px;font-weight:600;\">Full Name</td>\r\n                <td style=\"padding:10px 8px;border-bottom:1px solid #e2e8f0;font-weight:600;\">{{3.`full name`}}</td>\r\n              </tr>\r\n              <tr>\r\n                <td style=\"padding:10px 8px;border-bottom:1px solid #e2e8f0;color:#64748b;font-weight:600;\">Email</td>\r\n                <td style=\"padding:10px 8px;border-bottom:1px solid #e2e8f0;\">{{3.email}}</td>\r\n              </tr>\r\n              <tr>\r\n                <td style=\"padding:10px 8px;border-bottom:1px solid #e2e8f0;color:#64748b;font-weight:600;\">Phone</td>\r\n                <td style=\"padding:10px 8px;border-bottom:1px solid #e2e8f0;\">{{3.phone}}</td>\r\n              </tr>\r\n              <tr>\r\n                <td style=\"padding:10px 8px;border-bottom:1px solid #e2e8f0;color:#64748b;font-weight:600;\">Service Interest</td>\r\n                <td style=\"padding:10px 8px;border-bottom:1px solid #e2e8f0;\">{{3.`service interest`}}</td>\r\n              </tr>\r\n              <tr>\r\n                <td style=\"padding:10px 8px;border-bottom:1px solid #e2e8f0;color:#64748b;font-weight:600;\">Source</td>\r\n                <td style=\"padding:10px 8px;border-bottom:1px solid #e2e8f0;\">{{3.source}}</td>\r\n              </tr>\r\n              <tr>\r\n                <td style=\"padding:10px 8px;color:#64748b;font-weight:600;vertical-align:top;\">Request</td>\r\n                <td style=\"padding:10px 8px;\">{{ifempty(trim(3.request); \"N/A\")}}</td>\r\n              </tr>\r\n            </table>\r\n          </td>\r\n        </tr>\r\n        <tr>\r\n          <td style=\"background-color:#f8fafc;padding:14px 24px;border-top:1px solid #e2e8f0;font-size:12px;color:#64748b;\">\r\n            Action needed: Prioritize outreach to confirm a consultation slot.\r\n          </td>\r\n        </tr>\r\n      </table>\r\n    </td>\r\n  </tr>\r\n</table>\r\n",
+                                "subject": "🔥 High-Intent Lead: {{3.`full name`}}",
+                                "bodyType": "rawHtml"
+                              },
+                              "metadata": {
+                                "designer": {
+                                  "x": 2506,
+                                  "y": 56
+                                },
+                                "setupValidation": {
+                                  "result": {
+                                    "valid": true,
+                                    "fields": []
+                                  },
+                                  "version": 1,
+                                  "configuration": "8d39139ba04ea6df"
+                                },
+                                "restore": {
+                                  "expect": {
+                                    "cc": {
+                                      "mode": "chose"
+                                    },
+                                    "to": {
+                                      "mode": "chose",
+                                      "items": [
+                                        null
+                                      ]
+                                    },
+                                    "bcc": {
+                                      "mode": "chose"
+                                    },
+                                    "from": {
+                                      "mode": "chose"
+                                    },
+                                    "bodyType": {
+                                      "label": "Raw HTML"
+                                    },
+                                    "attachments": {
+                                      "mode": "chose"
+                                    },
+                                    "emailHeaders": {
+                                      "mode": "chose"
+                                    }
+                                  },
+                                  "parameters": {}
+                                },
+                                "parameters": [
+                                  {
+                                    "name": "__IMTCONN__",
+                                    "type": "account:google-email",
+                                    "label": "Connection",
+                                    "required": true
+                                  }
+                                ],
+                                "expect": [
+                                  {
+                                    "name": "to",
+                                    "spec": {
+                                      "name": "value",
+                                      "type": "email",
+                                      "label": "Recipient email address",
+                                      "required": true,
+                                      "validate": true
+                                    },
+                                    "type": "array",
+                                    "label": "To",
+                                    "required": true
+                                  },
+                                  {
+                                    "name": "subject",
+                                    "type": "text",
+                                    "label": "Subject"
+                                  },
+                                  {
+                                    "name": "bodyType",
+                                    "type": "select",
+                                    "label": "Body type",
+                                    "required": true,
+                                    "validate": {
+                                      "enum": [
+                                        "rawHtml",
+                                        "collection"
+                                      ]
+                                    }
+                                  },
+                                  {
+                                    "name": "attachments",
+                                    "spec": {
+                                      "name": "value",
+                                      "spec": [
+                                        {
+                                          "name": "filename",
+                                          "type": "filename",
+                                          "label": "File name",
+                                          "required": true,
+                                          "semantic": "file:name"
+                                        },
+                                        {
+                                          "name": "data",
+                                          "type": "buffer",
+                                          "label": "Data",
+                                          "required": true,
+                                          "semantic": "file:data"
+                                        }
+                                      ],
+                                      "type": "collection",
+                                      "label": "Attachment"
+                                    },
+                                    "type": "array",
+                                    "label": "Attachments"
+                                  },
+                                  {
+                                    "name": "from",
+                                    "type": "select",
+                                    "label": "From"
+                                  },
+                                  {
+                                    "name": "cc",
+                                    "spec": {
+                                      "name": "value",
+                                      "type": "email",
+                                      "label": "Recipient email address"
+                                    },
+                                    "type": "array",
+                                    "label": "CC recipients"
+                                  },
+                                  {
+                                    "name": "bcc",
+                                    "spec": {
+                                      "name": "value",
+                                      "type": "email",
+                                      "label": "Recipient email address"
+                                    },
+                                    "type": "array",
+                                    "label": "BCC recipients"
+                                  },
+                                  {
+                                    "name": "emailHeaders",
+                                    "spec": {
+                                      "name": "value",
+                                      "spec": [
+                                        {
+                                          "name": "key",
+                                          "type": "text",
+                                          "label": "Key",
+                                          "required": true
+                                        },
+                                        {
+                                          "name": "value",
+                                          "type": "text",
+                                          "label": "Value"
+                                        }
+                                      ],
+                                      "type": "collection",
+                                      "label": "Email header"
+                                    },
+                                    "type": "array",
+                                    "label": "Additional email headers"
+                                  },
+                                  {
+                                    "name": "content",
+                                    "type": "text",
+                                    "label": "Content"
+                                  }
+                                ]
+                              },
+                              "onerror": [
+                                {
+                                  "id": 23,
+                                  "module": "builtin:Break",
+                                  "version": 1,
+                                  "parameters": {},
+                                  "mapper": {
+                                    "count": "3",
+                                    "retry": true,
+                                    "interval": "1"
+                                  },
+                                  "metadata": {
+                                    "designer": {
+                                      "x": 2679,
+                                      "y": 264
+                                    },
+                                    "restore": {
+                                      "expect": {
+                                        "retry": {
+                                          "mode": "chose"
+                                        }
+                                      }
+                                    },
+                                    "expect": [
+                                      {
+                                        "name": "retry",
+                                        "type": "boolean",
+                                        "label": "Retry automatically",
+                                        "required": true
+                                      },
+                                      {
+                                        "name": "count",
+                                        "type": "uinteger",
+                                        "label": "Number of retries",
+                                        "required": true,
+                                        "validate": {
+                                          "max": 10000,
+                                          "min": 1
+                                        }
+                                      },
+                                      {
+                                        "name": "interval",
+                                        "type": "uinteger",
+                                        "label": "Minutes between retries",
+                                        "required": true,
+                                        "validate": {
+                                          "max": 44640,
+                                          "min": 1
+                                        }
+                                      }
+                                    ]
+                                  }
+                                }
+                              ]
+                            },
+                            {
+                              "id": 15,
+                              "module": "slack:CreateMessage",
+                              "version": 4,
+                              "parameters": {},
+                              "filter": null,
+                              "mapper": {
+                                "text": "🔥 *Name:* {{3.`full name`}}\r\n*Email:* {{3.email}}\r\n*Phone:* {{3.phone}}\r\n*Interest:* {{3.`service interest`}}\r\n*Source:* {{3.source}}\r\n*Request:* {{ifempty(trim(3.request); \"N/A\")}}\r\n\r\nPlease follow up as soon as possible.\r\n",
+                                "parse": false,
+                                "mrkdwn": true,
+                                "channel": "<PUT_YOUR_SLACK_CHANNEL_ID>",
+                                "channelType": "public",
+                                "channelWType": "list"
+                              },
+                              "metadata": {
+                                "designer": {
+                                  "x": 2955,
+                                  "y": 50
+                                },
+                                "setupValidation": {
+                                  "result": {
+                                    "valid": true,
+                                    "fields": []
+                                  },
+                                  "version": 1,
+                                  "configuration": "c6f9f6d511c3d3a5"
+                                },
+                                "restore": {
+                                  "expect": {
+                                    "parse": {
+                                      "mode": "chose"
+                                    },
+                                    "mrkdwn": {
+                                      "mode": "chose"
+                                    },
+                                    "channel": {
+                                      "mode": "chose",
+                                      "label": "all-automate"
+                                    },
+                                    "link_names": {
+                                      "mode": "chose"
+                                    },
+                                    "channelType": {
+                                      "label": "Public channel"
+                                    },
+                                    "channelWType": {
+                                      "label": "Select from the list"
+                                    },
+                                    "unfurl_links": {
+                                      "mode": "chose"
+                                    },
+                                    "unfurl_media": {
+                                      "mode": "chose"
+                                    },
+                                    "reply_broadcast": {
+                                      "mode": "chose"
+                                    }
+                                  },
+                                  "parameters": {}
+                                },
+                                "parameters": [
+                                  {
+                                    "name": "__IMTCONN__",
+                                    "type": "account:slack2,slack3",
+                                    "label": "Connection",
+                                    "required": true
+                                  }
+                                ],
+                                "expect": [
+                                  {
+                                    "name": "channelWType",
+                                    "type": "select",
+                                    "label": "Enter a channel ID or name",
+                                    "required": true,
+                                    "validate": {
+                                      "enum": [
+                                        "manualy",
+                                        "list"
+                                      ]
+                                    }
+                                  },
+                                  {
+                                    "name": "text",
+                                    "type": "text",
+                                    "label": "Text"
+                                  },
+                                  {
+                                    "name": "blocks",
+                                    "type": "text",
+                                    "label": "Blocks"
+                                  },
+                                  {
+                                    "name": "thread_ts",
+                                    "type": "text",
+                                    "label": "Thread message ID (time stamp)"
+                                  },
+                                  {
+                                    "name": "reply_broadcast",
+                                    "type": "boolean",
+                                    "label": "Reply broadcast"
+                                  },
+                                  {
+                                    "name": "link_names",
+                                    "type": "boolean",
+                                    "label": "Link names"
+                                  },
+                                  {
+                                    "name": "parse",
+                                    "type": "boolean",
+                                    "label": "Parse message text"
+                                  },
+                                  {
+                                    "name": "mrkdwn",
+                                    "type": "boolean",
+                                    "label": "Use markdown"
+                                  },
+                                  {
+                                    "name": "unfurl_links",
+                                    "type": "boolean",
+                                    "label": "Unfurl primarily text-based content"
+                                  },
+                                  {
+                                    "name": "unfurl_media",
+                                    "type": "boolean",
+                                    "label": "Unfurl media content"
+                                  },
+                                  {
+                                    "name": "icon_emoji",
+                                    "type": "text",
+                                    "label": "Icon emoji"
+                                  },
+                                  {
+                                    "name": "icon_url",
+                                    "type": "url",
+                                    "label": "Icon url"
+                                  },
+                                  {
+                                    "name": "username",
+                                    "type": "text",
+                                    "label": "User name"
+                                  },
+                                  {
+                                    "name": "channelType",
+                                    "type": "select",
+                                    "label": "Channel type",
+                                    "required": true,
+                                    "validate": {
+                                      "enum": [
+                                        "public",
+                                        "private",
+                                        "im",
+                                        "mpim"
+                                      ]
+                                    }
+                                  },
+                                  {
+                                    "name": "channel",
+                                    "type": "select",
+                                    "label": "Public channel",
+                                    "required": true
+                                  }
+                                ]
+                              },
+                              "onerror": [
+                                {
+                                  "id": 24,
+                                  "module": "builtin:Break",
+                                  "version": 1,
+                                  "parameters": {},
+                                  "mapper": {
+                                    "count": "3",
+                                    "retry": true,
+                                    "interval": "1"
+                                  },
+                                  "metadata": {
+                                    "designer": {
+                                      "x": 3156,
+                                      "y": 239
+                                    },
+                                    "restore": {
+                                      "expect": {
+                                        "retry": {
+                                          "mode": "chose"
+                                        }
+                                      }
+                                    },
+                                    "expect": [
+                                      {
+                                        "name": "retry",
+                                        "type": "boolean",
+                                        "label": "Retry automatically",
+                                        "required": true
+                                      },
+                                      {
+                                        "name": "count",
+                                        "type": "uinteger",
+                                        "label": "Number of retries",
+                                        "required": true,
+                                        "validate": {
+                                          "max": 10000,
+                                          "min": 1
+                                        }
+                                      },
+                                      {
+                                        "name": "interval",
+                                        "type": "uinteger",
+                                        "label": "Minutes between retries",
+                                        "required": true,
+                                        "validate": {
+                                          "max": 44640,
+                                          "min": 1
+                                        }
+                                      }
+                                    ]
+                                  }
+                                }
+                              ]
+                            },
+                            {
+                              "id": 5,
+                              "module": "airtable:ActionUpdateRecords",
+                              "version": 3,
+                              "parameters": {},
+                              "mapper": {
+                                "id": "{{3.id}}",
+                                "base": "<PUT_YOUR_AIRTABLE_BASE_ID>",
+                                "table": "<PUT_YOUR_AIRTABLE_TABLE_ID>",
+                                "record": {
+                                  "<PUT_FIELD_ID_STATUS>": "Contacted",
+                                  "<PUT_FIELD_ID_FOLLOW_UP_SENT>": true
+                                },
+                                "typecast": false,
+                                "useColumnId": false
+                              },
+                              "metadata": {
+                                "designer": {
+                                  "x": 3400,
+                                  "y": 46
+                                },
+                                "setupValidation": {
+                                  "result": {
+                                    "valid": true,
+                                    "fields": []
+                                  },
+                                  "version": 1,
+                                  "configuration": "97c45f33328f7832"
+                                },
+                                "restore": {
+                                  "expect": {
+                                    "base": {
+                                      "label": "leads workflow N 1"
+                                    },
+                                    "table": {
+                                      "label": "Table 1"
+                                    },
+                                    "record": {
+                                      "nested": {
+                                        "<PUT_FIELD_ID_SOURCE>": {
+                                          "mode": "edit"
+                                        },
+                                        "<PUT_FIELD_ID_FOLLOW_UP_SENT>": {
+                                          "mode": "chose"
+                                        },
+                                        "<PUT_FIELD_ID_SERVICE_INTEREST>": {
+                                          "mode": "edit"
+                                        }
+                                      }
+                                    },
+                                    "typecast": {
+                                      "mode": "chose"
+                                    },
+                                    "useColumnId": {
+                                      "mode": "chose"
+                                    }
+                                  },
+                                  "parameters": {}
+                                },
+                                "parameters": [
+                                  {
+                                    "name": "__IMTCONN__",
+                                    "type": "account:airtable3,airtable2",
+                                    "label": "Connection",
+                                    "required": true
+                                  }
+                                ],
+                                "expect": [
+                                  {
+                                    "name": "base",
+                                    "type": "select",
+                                    "label": "Base",
+                                    "required": true
+                                  },
+                                  {
+                                    "name": "typecast",
+                                    "type": "boolean",
+                                    "label": "Smart links",
+                                    "required": true
+                                  },
+                                  {
+                                    "name": "useColumnId",
+                                    "type": "boolean",
+                                    "label": "Use column ID",
+                                    "required": true
+                                  },
+                                  {
+                                    "name": "table",
+                                    "type": "select",
+                                    "label": "Table",
+                                    "required": true
+                                  },
+                                  {
+                                    "name": "id",
+                                    "type": "text",
+                                    "label": "Record ID",
+                                    "required": true
+                                  },
+                                  {
+                                    "name": "record",
+                                    "spec": [
+                                      {
+                                        "name": "<PUT_FIELD_ID_FULL_NAME>",
+                                        "type": "text",
+                                        "label": "full name"
+                                      },
+                                      {
+                                        "name": "<PUT_FIELD_ID_EMAIL>",
+                                        "type": "text",
+                                        "label": "email"
+                                      },
+                                      {
+                                        "name": "<PUT_FIELD_ID_PHONE>",
+                                        "type": "text",
+                                        "label": "phone"
+                                      },
+                                      {
+                                        "mode": "edit",
+                                        "name": "<PUT_FIELD_ID_SOURCE>",
+                                        "type": "select",
+                                        "label": "source"
+                                      },
+                                      {
+                                        "name": "<PUT_FIELD_ID_DATE_RECEIVED>",
+                                        "time": false,
+                                        "type": "date",
+                                        "label": "date received"
+                                      },
+                                      {
+                                        "name": "<PUT_FIELD_ID_FOLLOW_UP_SENT>",
+                                        "type": "boolean",
+                                        "label": "Follow-up Sent"
+                                      },
+                                      {
+                                        "name": "<PUT_FIELD_ID_STATUS>",
+                                        "type": "text",
+                                        "label": "Status"
+                                      },
+                                      {
+                                        "mode": "edit",
+                                        "name": "<PUT_FIELD_ID_SERVICE_INTEREST>",
+                                        "type": "select",
+                                        "label": "service interest"
+                                      }
+                                    ],
+                                    "type": "collection",
+                                    "label": "Record"
+                                  }
+                                ],
+                                "interface": [
+                                  {
+                                    "name": "id",
+                                    "type": "text",
+                                    "label": "ID"
+                                  },
+                                  {
+                                    "name": "createdTime",
+                                    "type": "date",
+                                    "label": "Created time"
+                                  },
+                                  {
+                                    "name": "full name",
+                                    "type": "text",
+                                    "label": "full name"
+                                  },
+                                  {
+                                    "name": "email",
+                                    "type": "text",
+                                    "label": "email"
+                                  },
+                                  {
+                                    "name": "phone",
+                                    "type": "text",
+                                    "label": "phone"
+                                  },
+                                  {
+                                    "name": "source",
+                                    "type": "text",
+                                    "label": "source"
+                                  },
+                                  {
+                                    "name": "date received",
+                                    "time": false,
+                                    "type": "date",
+                                    "label": "date received"
+                                  },
+                                  {
+                                    "name": "Follow-up Sent",
+                                    "type": "boolean",
+                                    "label": "Follow-up Sent"
+                                  },
+                                  {
+                                    "name": "Status",
+                                    "type": "text",
+                                    "label": "Status"
+                                  },
+                                  {
+                                    "name": "service interest",
+                                    "type": "text",
+                                    "label": "service interest"
+                                  }
+                                ]
+                              },
+                              "onerror": [
+                                {
+                                  "id": 25,
+                                  "module": "builtin:Break",
+                                  "version": 1,
+                                  "parameters": {},
+                                  "mapper": {
+                                    "count": "3",
+                                    "retry": true,
+                                    "interval": "1"
+                                  },
+                                  "metadata": {
+                                    "designer": {
+                                      "x": 3612,
+                                      "y": 252
+                                    },
+                                    "restore": {
+                                      "expect": {
+                                        "retry": {
+                                          "mode": "chose"
+                                        }
+                                      }
+                                    },
+                                    "expect": [
+                                      {
+                                        "name": "retry",
+                                        "type": "boolean",
+                                        "label": "Retry automatically",
+                                        "required": true
+                                      },
+                                      {
+                                        "name": "count",
+                                        "type": "uinteger",
+                                        "label": "Number of retries",
+                                        "required": true,
+                                        "validate": {
+                                          "max": 10000,
+                                          "min": 1
+                                        }
+                                      },
+                                      {
+                                        "name": "interval",
+                                        "type": "uinteger",
+                                        "label": "Minutes between retries",
+                                        "required": true,
+                                        "validate": {
+                                          "max": 44640,
+                                          "min": 1
+                                        }
+                                      }
+                                    ]
+                                  }
+                                }
+                              ]
+                            }
+                          ]
+                        },
+                        {
+                          "flow": [
+                            {
+                              "id": 14,
+                              "module": "google-email:sendAnEmail",
+                              "version": 4,
+                              "parameters": {},
+                              "filter": {
+                                "name": "standard",
+                                "conditions": [
+                                  [
+                                    {
+                                      "a": "{{3.`service interest`}}",
+                                      "b": "Consultation",
+                                      "o": "text:notequal:ci"
+                                    }
+                                  ]
+                                ]
+                              },
+                              "mapper": {
+                                "to": [
+                                  "{{3.email}}"
+                                ],
+                                "content": "<table width=\"100%\" cellpadding=\"0\" cellspacing=\"0\" style=\"background-color:#f6f5f0;padding:28px 12px;font-family:Georgia,Times New Roman,serif;\">\r\n  <tr>\r\n    <td align=\"center\">\r\n      <table width=\"540\" cellpadding=\"0\" cellspacing=\"0\" style=\"max-width:540px;width:100%;background-color:#fffdf9;border:1px solid #e6e2d8;border-radius:8px;overflow:hidden;\">\r\n        <tr>\r\n          <td style=\"padding:28px 28px 12px 28px;color:#1f2924;\">\r\n            <p style=\"margin:0 0 6px 0;font-family:Arial,sans-serif;font-size:11px;letter-spacing:1.4px;text-transform:uppercase;color:#1f6f54;font-weight:700;\">\r\n              Confirmation\r\n            </p>\r\n            <h1 style=\"margin:0;font-size:24px;font-weight:normal;line-height:1.3;color:#16201b;\">\r\n              We received your inquiry, {{3.`full name`}}.\r\n            </h1>\r\n          </td>\r\n        </tr>\r\n        <tr>\r\n          <td style=\"padding:8px 28px 24px 28px;font-family:Arial,sans-serif;font-size:15px;line-height:1.65;color:#37413c;\">\r\n            <p style=\"margin:0 0 16px 0;\">\r\n              Thank you for reaching out regarding <strong>{{3.`service interest`}}</strong>. Your submission is logged and queued for review.\r\n            </p>\r\n            <table width=\"100%\" cellpadding=\"0\" cellspacing=\"0\" style=\"margin:14px 0;\">\r\n              <tr>\r\n                <td style=\"background-color:#faf8f3;border:1px solid #e6e2d8;border-radius:6px;padding:12px 14px;font-size:14px;color:#2c3530;\">\r\n                  <strong style=\"display:block;font-size:11px;letter-spacing:0.8px;text-transform:uppercase;color:#6b706c;margin-bottom:4px;\">Request Summary</strong>\r\n                  {{ifempty(trim(3.request); \"Provided on submission\")}}\r\n                </td>\r\n              </tr>\r\n            </table>\r\n            <table width=\"100%\" cellpadding=\"0\" cellspacing=\"0\" style=\"margin:18px 0;\">\r\n              <tr>\r\n                <td style=\"background-color:#edf7f3;border-left:3px solid #1f6f54;padding:12px 16px;font-size:14px;color:#184e3b;\">\r\n                  Expected response window: within 24 hours.\r\n                </td>\r\n              </tr>\r\n            </table>\r\n            <p style=\"margin:0 0 18px 0;\">\r\n              If you have extra context or files to add, reply directly to this email.\r\n            </p>\r\n            <p style=\"margin:0;color:#16201b;\">\r\n              Best regards,<br>\r\n              <strong><PUT_YOUR_COMPANY_NAME></strong>\r\n            </p>\r\n          </td>\r\n        </tr>\r\n        <tr>\r\n          <td style=\"background-color:#f0ede4;padding:12px 28px;font-family:Arial,sans-serif;font-size:11px;color:#6b706c;\">\r\n            Automated acknowledgment — a team member will follow up shortly.\r\n          </td>\r\n        </tr>\r\n      </table>\r\n    </td>\r\n  </tr>\r\n</table>\r\n",
+                                "subject": "Thanks for reaching out, {{3.`full name`}}",
+                                "bodyType": "rawHtml"
+                              },
+                              "metadata": {
+                                "designer": {
+                                  "x": 2110,
+                                  "y": 514
+                                },
+                                "setupValidation": {
+                                  "result": {
+                                    "valid": true,
+                                    "fields": []
+                                  },
+                                  "version": 1,
+                                  "configuration": "2af2323b1276998a"
+                                },
+                                "restore": {
+                                  "expect": {
+                                    "cc": {
+                                      "mode": "chose"
+                                    },
+                                    "to": {
+                                      "mode": "chose",
+                                      "items": [
+                                        null
+                                      ]
+                                    },
+                                    "bcc": {
+                                      "mode": "chose"
+                                    },
+                                    "from": {
+                                      "mode": "chose"
+                                    },
+                                    "bodyType": {
+                                      "label": "Raw HTML"
+                                    },
+                                    "attachments": {
+                                      "mode": "chose"
+                                    },
+                                    "emailHeaders": {
+                                      "mode": "chose"
+                                    }
+                                  },
+                                  "parameters": {}
+                                },
+                                "parameters": [
+                                  {
+                                    "name": "__IMTCONN__",
+                                    "type": "account:google-email",
+                                    "label": "Connection",
+                                    "required": true
+                                  }
+                                ],
+                                "expect": [
+                                  {
+                                    "name": "to",
+                                    "spec": {
+                                      "name": "value",
+                                      "type": "email",
+                                      "label": "Recipient email address",
+                                      "required": true,
+                                      "validate": true
+                                    },
+                                    "type": "array",
+                                    "label": "To",
+                                    "required": true
+                                  },
+                                  {
+                                    "name": "subject",
+                                    "type": "text",
+                                    "label": "Subject"
+                                  },
+                                  {
+                                    "name": "bodyType",
+                                    "type": "select",
+                                    "label": "Body type",
+                                    "required": true,
+                                    "validate": {
+                                      "enum": [
+                                        "rawHtml",
+                                        "collection"
+                                      ]
+                                    }
+                                  },
+                                  {
+                                    "name": "attachments",
+                                    "spec": {
+                                      "name": "value",
+                                      "spec": [
+                                        {
+                                          "name": "filename",
+                                          "type": "filename",
+                                          "label": "File name",
+                                          "required": true,
+                                          "semantic": "file:name"
+                                        },
+                                        {
+                                          "name": "data",
+                                          "type": "buffer",
+                                          "label": "Data",
+                                          "required": true,
+                                          "semantic": "file:data"
+                                        }
+                                      ],
+                                      "type": "collection",
+                                      "label": "Attachment"
+                                    },
+                                    "type": "array",
+                                    "label": "Attachments"
+                                  },
+                                  {
+                                    "name": "from",
+                                    "type": "select",
+                                    "label": "From"
+                                  },
+                                  {
+                                    "name": "cc",
+                                    "spec": {
+                                      "name": "value",
+                                      "type": "email",
+                                      "label": "Recipient email address"
+                                    },
+                                    "type": "array",
+                                    "label": "CC recipients"
+                                  },
+                                  {
+                                    "name": "bcc",
+                                    "spec": {
+                                      "name": "value",
+                                      "type": "email",
+                                      "label": "Recipient email address"
+                                    },
+                                    "type": "array",
+                                    "label": "BCC recipients"
+                                  },
+                                  {
+                                    "name": "emailHeaders",
+                                    "spec": {
+                                      "name": "value",
+                                      "spec": [
+                                        {
+                                          "name": "key",
+                                          "type": "text",
+                                          "label": "Key",
+                                          "required": true
+                                        },
+                                        {
+                                          "name": "value",
+                                          "type": "text",
+                                          "label": "Value"
+                                        }
+                                      ],
+                                      "type": "collection",
+                                      "label": "Email header"
+                                    },
+                                    "type": "array",
+                                    "label": "Additional email headers"
+                                  },
+                                  {
+                                    "name": "content",
+                                    "type": "text",
+                                    "label": "Content"
+                                  }
+                                ]
+                              },
+                              "onerror": [
+                                {
+                                  "id": 18,
+                                  "module": "builtin:Break",
+                                  "version": 1,
+                                  "parameters": {},
+                                  "mapper": {
+                                    "count": "3",
+                                    "retry": true,
+                                    "interval": "1"
+                                  },
+                                  "metadata": {
+                                    "designer": {
+                                      "x": 1974,
+                                      "y": 773
+                                    },
+                                    "restore": {
+                                      "expect": {
+                                        "retry": {
+                                          "mode": "chose"
+                                        }
+                                      }
+                                    },
+                                    "expect": [
+                                      {
+                                        "name": "retry",
+                                        "type": "boolean",
+                                        "label": "Retry automatically",
+                                        "required": true
+                                      },
+                                      {
+                                        "name": "count",
+                                        "type": "uinteger",
+                                        "label": "Number of retries",
+                                        "required": true,
+                                        "validate": {
+                                          "max": 10000,
+                                          "min": 1
+                                        }
+                                      },
+                                      {
+                                        "name": "interval",
+                                        "type": "uinteger",
+                                        "label": "Minutes between retries",
+                                        "required": true,
+                                        "validate": {
+                                          "max": 44640,
+                                          "min": 1
+                                        }
+                                      }
+                                    ]
+                                  }
+                                }
+                              ]
+                            },
+                            {
+                              "id": 28,
+                              "module": "airtable:ActionUpdateRecords",
+                              "version": 3,
+                              "parameters": {},
+                              "mapper": {
+                                "id": "{{3.id}}",
+                                "base": "<PUT_YOUR_AIRTABLE_BASE_ID>",
+                                "table": "<PUT_YOUR_AIRTABLE_TABLE_ID>",
+                                "record": {
+                                  "<PUT_FIELD_ID_STATUS>": "Auto-Replied",
+                                  "<PUT_FIELD_ID_FOLLOW_UP_SENT>": true
+                                },
+                                "typecast": false,
+                                "useColumnId": false
+                              },
+                              "metadata": {
+                                "designer": {
+                                  "x": 2484,
+                                  "y": 513
+                                },
+                                "setupValidation": {
+                                  "result": {
+                                    "valid": true,
+                                    "fields": []
+                                  },
+                                  "version": 1,
+                                  "configuration": "206a9fbb0b936566"
+                                },
+                                "restore": {
+                                  "expect": {
+                                    "base": {
+                                      "label": "leads workflow N 1"
+                                    },
+                                    "table": {
+                                      "label": "Table 1"
+                                    },
+                                    "record": {
+                                      "nested": {
+                                        "<PUT_FIELD_ID_SOURCE>": {
+                                          "mode": "edit"
+                                        },
+                                        "<PUT_FIELD_ID_FOLLOW_UP_SENT>": {
+                                          "mode": "chose"
+                                        },
+                                        "<PUT_FIELD_ID_SERVICE_INTEREST>": {
+                                          "mode": "edit"
+                                        }
+                                      }
+                                    },
+                                    "typecast": {
+                                      "mode": "chose"
+                                    },
+                                    "useColumnId": {
+                                      "mode": "chose"
+                                    }
+                                  },
+                                  "parameters": {}
+                                },
+                                "parameters": [
+                                  {
+                                    "name": "__IMTCONN__",
+                                    "type": "account:airtable3,airtable2",
+                                    "label": "Connection",
+                                    "required": true
+                                  }
+                                ],
+                                "expect": [
+                                  {
+                                    "name": "base",
+                                    "type": "select",
+                                    "label": "Base",
+                                    "required": true
+                                  },
+                                  {
+                                    "name": "typecast",
+                                    "type": "boolean",
+                                    "label": "Smart links",
+                                    "required": true
+                                  },
+                                  {
+                                    "name": "useColumnId",
+                                    "type": "boolean",
+                                    "label": "Use column ID",
+                                    "required": true
+                                  },
+                                  {
+                                    "name": "table",
+                                    "type": "select",
+                                    "label": "Table",
+                                    "required": true
+                                  },
+                                  {
+                                    "name": "id",
+                                    "type": "text",
+                                    "label": "Record ID",
+                                    "required": true
+                                  },
+                                  {
+                                    "name": "record",
+                                    "spec": [
+                                      {
+                                        "name": "<PUT_FIELD_ID_FULL_NAME>",
+                                        "type": "text",
+                                        "label": "full name"
+                                      },
+                                      {
+                                        "name": "<PUT_FIELD_ID_EMAIL>",
+                                        "type": "text",
+                                        "label": "email"
+                                      },
+                                      {
+                                        "name": "<PUT_FIELD_ID_PHONE>",
+                                        "type": "text",
+                                        "label": "phone"
+                                      },
+                                      {
+                                        "mode": "edit",
+                                        "name": "<PUT_FIELD_ID_SOURCE>",
+                                        "type": "select",
+                                        "label": "source"
+                                      },
+                                      {
+                                        "name": "<PUT_FIELD_ID_DATE_RECEIVED>",
+                                        "time": false,
+                                        "type": "date",
+                                        "label": "date received"
+                                      },
+                                      {
+                                        "name": "<PUT_FIELD_ID_FOLLOW_UP_SENT>",
+                                        "type": "boolean",
+                                        "label": "Follow-up Sent"
+                                      },
+                                      {
+                                        "name": "<PUT_FIELD_ID_STATUS>",
+                                        "type": "text",
+                                        "label": "Status"
+                                      },
+                                      {
+                                        "mode": "edit",
+                                        "name": "<PUT_FIELD_ID_SERVICE_INTEREST>",
+                                        "type": "select",
+                                        "label": "service interest"
+                                      }
+                                    ],
+                                    "type": "collection",
+                                    "label": "Record"
+                                  }
+                                ],
+                                "interface": [
+                                  {
+                                    "name": "id",
+                                    "type": "text",
+                                    "label": "ID"
+                                  },
+                                  {
+                                    "name": "createdTime",
+                                    "type": "date",
+                                    "label": "Created time"
+                                  },
+                                  {
+                                    "name": "full name",
+                                    "type": "text",
+                                    "label": "full name"
+                                  },
+                                  {
+                                    "name": "email",
+                                    "type": "text",
+                                    "label": "email"
+                                  },
+                                  {
+                                    "name": "phone",
+                                    "type": "text",
+                                    "label": "phone"
+                                  },
+                                  {
+                                    "name": "source",
+                                    "type": "text",
+                                    "label": "source"
+                                  },
+                                  {
+                                    "name": "date received",
+                                    "time": false,
+                                    "type": "date",
+                                    "label": "date received"
+                                  },
+                                  {
+                                    "name": "Follow-up Sent",
+                                    "type": "boolean",
+                                    "label": "Follow-up Sent"
+                                  },
+                                  {
+                                    "name": "Status",
+                                    "type": "text",
+                                    "label": "Status"
+                                  },
+                                  {
+                                    "name": "service interest",
+                                    "type": "text",
+                                    "label": "service interest"
+                                  }
+                                ]
+                              },
+                              "onerror": [
+                                {
+                                  "id": 29,
+                                  "module": "builtin:Break",
+                                  "version": 1,
+                                  "parameters": {},
+                                  "mapper": {
+                                    "count": "3",
+                                    "retry": true,
+                                    "interval": "1"
+                                  },
+                                  "metadata": {
+                                    "designer": {
+                                      "x": 2390,
+                                      "y": 728
+                                    },
+                                    "setupValidation": {
+                                      "result": {
+                                        "valid": true,
+                                        "fields": []
+                                      },
+                                      "version": 1,
+                                      "configuration": "325dc316fc07dabd"
+                                    },
+                                    "restore": {
+                                      "expect": {
+                                        "retry": {
+                                          "mode": "chose"
+                                        }
+                                      }
+                                    },
+                                    "expect": [
+                                      {
+                                        "name": "retry",
+                                        "type": "boolean",
+                                        "label": "Retry automatically",
+                                        "required": true
+                                      },
+                                      {
+                                        "name": "count",
+                                        "type": "uinteger",
+                                        "label": "Number of retries",
+                                        "required": true,
+                                        "validate": {
+                                          "max": 10000,
+                                          "min": 1
+                                        }
+                                      },
+                                      {
+                                        "name": "interval",
+                                        "type": "uinteger",
+                                        "label": "Minutes between retries",
+                                        "required": true,
+                                        "validate": {
+                                          "max": 44640,
+                                          "min": 1
+                                        }
+                                      }
+                                    ]
+                                  }
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "flow": [
+                    {
+                      "id": 8,
+                      "module": "airtable:ActionUpdateRecords",
+                      "version": 3,
+                      "parameters": {},
+                      "filter": {
+                        "name": "duplicate lead",
+                        "conditions": [
+                          [
+                            {
+                              "a": "{{6.`__IMTLENGTH__`}}",
+                              "b": "0",
+                              "o": "number:greater"
+                            }
+                          ]
+                        ]
+                      },
+                      "mapper": {
+                        "id": "{{6.id}}",
+                        "base": "<PUT_YOUR_AIRTABLE_BASE_ID>",
+                        "table": "<PUT_YOUR_AIRTABLE_TABLE_ID>",
+                        "record": {
+                          "<PUT_FIELD_ID_STATUS>": "Returning"
+                        },
+                        "typecast": false,
+                        "useColumnId": false
+                      },
+                      "metadata": {
+                        "designer": {
+                          "x": 1402,
+                          "y": 934
+                        },
+                        "setupValidation": {
+                          "result": {
+                            "valid": true,
+                            "fields": []
+                          },
+                          "version": 1,
+                          "configuration": "a0bc1b8fa3482a8e"
+                        },
+                        "restore": {
+                          "expect": {
+                            "base": {
+                              "label": "leads workflow N 1"
+                            },
+                            "table": {
+                              "label": "Table 1"
+                            },
+                            "record": {
+                              "nested": {
+                                "<PUT_FIELD_ID_SOURCE>": {
+                                  "mode": "edit"
+                                },
+                                "<PUT_FIELD_ID_FOLLOW_UP_SENT>": {
+                                  "mode": "chose"
+                                },
+                                "<PUT_FIELD_ID_SERVICE_INTEREST>": {
+                                  "mode": "edit"
+                                }
+                              }
+                            },
+                            "typecast": {
+                              "mode": "chose"
+                            },
+                            "useColumnId": {
+                              "mode": "chose"
+                            }
+                          },
+                          "parameters": {}
+                        },
+                        "parameters": [
+                          {
+                            "name": "__IMTCONN__",
+                            "type": "account:airtable3,airtable2",
+                            "label": "Connection",
+                            "required": true
+                          }
+                        ],
+                        "expect": [
+                          {
+                            "name": "base",
+                            "type": "select",
+                            "label": "Base",
+                            "required": true
+                          },
+                          {
+                            "name": "typecast",
+                            "type": "boolean",
+                            "label": "Smart links",
+                            "required": true
+                          },
+                          {
+                            "name": "useColumnId",
+                            "type": "boolean",
+                            "label": "Use column ID",
+                            "required": true
+                          },
+                          {
+                            "name": "table",
+                            "type": "select",
+                            "label": "Table",
+                            "required": true
+                          },
+                          {
+                            "name": "id",
+                            "type": "text",
+                            "label": "Record ID",
+                            "required": true
+                          },
+                          {
+                            "name": "record",
+                            "spec": [
+                              {
+                                "name": "<PUT_FIELD_ID_FULL_NAME>",
+                                "type": "text",
+                                "label": "full name"
+                              },
+                              {
+                                "name": "<PUT_FIELD_ID_EMAIL>",
+                                "type": "text",
+                                "label": "email"
+                              },
+                              {
+                                "name": "<PUT_FIELD_ID_PHONE>",
+                                "type": "text",
+                                "label": "phone"
+                              },
+                              {
+                                "mode": "edit",
+                                "name": "<PUT_FIELD_ID_SOURCE>",
+                                "type": "select",
+                                "label": "source"
+                              },
+                              {
+                                "name": "<PUT_FIELD_ID_DATE_RECEIVED>",
+                                "time": false,
+                                "type": "date",
+                                "label": "date received"
+                              },
+                              {
+                                "name": "<PUT_FIELD_ID_FOLLOW_UP_SENT>",
+                                "type": "boolean",
+                                "label": "Follow-up Sent"
+                              },
+                              {
+                                "name": "<PUT_FIELD_ID_STATUS>",
+                                "type": "text",
+                                "label": "Status"
+                              },
+                              {
+                                "mode": "edit",
+                                "name": "<PUT_FIELD_ID_SERVICE_INTEREST>",
+                                "type": "select",
+                                "label": "service interest"
+                              }
+                            ],
+                            "type": "collection",
+                            "label": "Record"
+                          }
+                        ],
+                        "interface": [
+                          {
+                            "name": "id",
+                            "type": "text",
+                            "label": "ID"
+                          },
+                          {
+                            "name": "createdTime",
+                            "type": "date",
+                            "label": "Created time"
+                          },
+                          {
+                            "name": "full name",
+                            "type": "text",
+                            "label": "full name"
+                          },
+                          {
+                            "name": "email",
+                            "type": "text",
+                            "label": "email"
+                          },
+                          {
+                            "name": "phone",
+                            "type": "text",
+                            "label": "phone"
+                          },
+                          {
+                            "name": "source",
+                            "type": "text",
+                            "label": "source"
+                          },
+                          {
+                            "name": "date received",
+                            "time": false,
+                            "type": "date",
+                            "label": "date received"
+                          },
+                          {
+                            "name": "Follow-up Sent",
+                            "type": "boolean",
+                            "label": "Follow-up Sent"
+                          },
+                          {
+                            "name": "Status",
+                            "type": "text",
+                            "label": "Status"
+                          },
+                          {
+                            "name": "service interest",
+                            "type": "text",
+                            "label": "service interest"
+                          }
+                        ]
+                      },
+                      "onerror": [
+                        {
+                          "id": 26,
+                          "module": "builtin:Break",
+                          "version": 1,
+                          "parameters": {},
+                          "mapper": {
+                            "count": "3",
+                            "retry": true,
+                            "interval": "1"
+                          },
+                          "metadata": {
+                            "designer": {
+                              "x": 1606,
+                              "y": 1154
+                            },
+                            "restore": {
+                              "expect": {
+                                "retry": {
+                                  "mode": "chose"
+                                }
+                              }
+                            },
+                            "expect": [
+                              {
+                                "name": "retry",
+                                "type": "boolean",
+                                "label": "Retry automatically",
+                                "required": true
+                              },
+                              {
+                                "name": "count",
+                                "type": "uinteger",
+                                "label": "Number of retries",
+                                "required": true,
+                                "validate": {
+                                  "max": 10000,
+                                  "min": 1
+                                }
+                              },
+                              {
+                                "name": "interval",
+                                "type": "uinteger",
+                                "label": "Minutes between retries",
+                                "required": true,
+                                "validate": {
+                                  "max": 44640,
+                                  "min": 1
+                                }
+                              }
+                            ]
+                          }
+                        }
+                      ]
+                    },
+                    {
+                      "id": 30,
+                      "module": "slack:CreateMessage",
+                      "version": 4,
+                      "parameters": {},
+                      "mapper": {
+                        "text": "🔁 *Returning Lead*\r\n\r\n*Name:* {{2.full_name}}\r\n*Email:* {{lower(trim(2.email))}}\r\n*Interest:* {{2.service_interest}}\r\n*Source:* {{if(lower(2.source) = \"instagram\"; \"Instagram\"; \"Facebook\")}}\r\n*Request:* {{ifempty(trim(2.request); \"N/A\")}}\r\n\r\nThis person has submitted again. Please check their record and follow up.",
+                        "parse": false,
+                        "mrkdwn": true,
+                        "channel": "<PUT_YOUR_SLACK_CHANNEL_ID>",
+                        "channelType": "public",
+                        "channelWType": "list"
+                      },
+                      "metadata": {
+                        "designer": {
+                          "x": 1761,
+                          "y": 928
+                        },
+                        "setupValidation": {
+                          "result": {
+                            "valid": true,
+                            "fields": []
+                          },
+                          "version": 1,
+                          "configuration": "5b78424074580a73"
+                        },
+                        "restore": {
+                          "expect": {
+                            "parse": {
+                              "mode": "chose"
+                            },
+                            "mrkdwn": {
+                              "mode": "chose"
+                            },
+                            "channel": {
+                              "mode": "chose",
+                              "label": "all-automate"
+                            },
+                            "link_names": {
+                              "mode": "chose"
+                            },
+                            "channelType": {
+                              "label": "Public channel"
+                            },
+                            "channelWType": {
+                              "label": "Select from the list"
+                            },
+                            "unfurl_links": {
+                              "mode": "chose"
+                            },
+                            "unfurl_media": {
+                              "mode": "chose"
+                            },
+                            "reply_broadcast": {
+                              "mode": "chose"
+                            }
+                          },
+                          "parameters": {}
+                        },
+                        "parameters": [
+                          {
+                            "name": "__IMTCONN__",
+                            "type": "account:slack2,slack3",
+                            "label": "Connection",
+                            "required": true
+                          }
+                        ],
+                        "expect": [
+                          {
+                            "name": "channelWType",
+                            "type": "select",
+                            "label": "Enter a channel ID or name",
+                            "required": true,
+                            "validate": {
+                              "enum": [
+                                "manualy",
+                                "list"
+                              ]
+                            }
+                          },
+                          {
+                            "name": "text",
+                            "type": "text",
+                            "label": "Text"
+                          },
+                          {
+                            "name": "blocks",
+                            "type": "text",
+                            "label": "Blocks"
+                          },
+                          {
+                            "name": "thread_ts",
+                            "type": "text",
+                            "label": "Thread message ID (time stamp)"
+                          },
+                          {
+                            "name": "reply_broadcast",
+                            "type": "boolean",
+                            "label": "Reply broadcast"
+                          },
+                          {
+                            "name": "link_names",
+                            "type": "boolean",
+                            "label": "Link names"
+                          },
+                          {
+                            "name": "parse",
+                            "type": "boolean",
+                            "label": "Parse message text"
+                          },
+                          {
+                            "name": "mrkdwn",
+                            "type": "boolean",
+                            "label": "Use markdown"
+                          },
+                          {
+                            "name": "unfurl_links",
+                            "type": "boolean",
+                            "label": "Unfurl primarily text-based content"
+                          },
+                          {
+                            "name": "unfurl_media",
+                            "type": "boolean",
+                            "label": "Unfurl media content"
+                          },
+                          {
+                            "name": "icon_emoji",
+                            "type": "text",
+                            "label": "Icon emoji"
+                          },
+                          {
+                            "name": "icon_url",
+                            "type": "url",
+                            "label": "Icon url"
+                          },
+                          {
+                            "name": "username",
+                            "type": "text",
+                            "label": "User name"
+                          },
+                          {
+                            "name": "channelType",
+                            "type": "select",
+                            "label": "Channel type",
+                            "required": true,
+                            "validate": {
+                              "enum": [
+                                "public",
+                                "private",
+                                "im",
+                                "mpim"
+                              ]
+                            }
+                          },
+                          {
+                            "name": "channel",
+                            "type": "select",
+                            "label": "Public channel",
+                            "required": true
+                          }
+                        ]
+                      },
+                      "onerror": [
+                        {
+                          "id": 32,
+                          "module": "builtin:Break",
+                          "version": 1,
+                          "parameters": {},
+                          "mapper": {
+                            "count": "3",
+                            "retry": true,
+                            "interval": "1"
+                          },
+                          "metadata": {
+                            "designer": {
+                              "x": 2019,
+                              "y": 1116
+                            },
+                            "setupValidation": {
+                              "result": {
+                                "valid": true,
+                                "fields": []
+                              },
+                              "version": 1,
+                              "configuration": "325dc316fc07dabd"
+                            },
+                            "restore": {
+                              "expect": {
+                                "retry": {
+                                  "mode": "chose"
+                                }
+                              }
+                            },
+                            "expect": [
+                              {
+                                "name": "retry",
+                                "type": "boolean",
+                                "label": "Retry automatically",
+                                "required": true
+                              },
+                              {
+                                "name": "count",
+                                "type": "uinteger",
+                                "label": "Number of retries",
+                                "required": true,
+                                "validate": {
+                                  "max": 10000,
+                                  "min": 1
+                                }
+                              },
+                              {
+                                "name": "interval",
+                                "type": "uinteger",
+                                "label": "Minutes between retries",
+                                "required": true,
+                                "validate": {
+                                  "max": 44640,
+                                  "min": 1
+                                }
+                              }
+                            ]
+                          }
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "flow": [
+            {
+              "id": 34,
+              "module": "slack:CreateMessage",
+              "version": 4,
+              "parameters": {},
+              "filter": {
+                "name": "Invalid email guard",
+                "conditions": [
+                  [
+                    {
+                      "a": "{{lower(trim(2.email))}}",
+                      "b": "^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$",
+                      "o": "text:notpattern"
+                    }
+                  ]
+                ]
+              },
+              "mapper": {
+                "text": "⚠️ *Invalid Lead Submission Blocked*\r\n\r\n*Name:* {{ifempty(2.full_name; \"N/A\")}}\r\n*Email Received:* {{ifempty(2.email; \"Empty\")}}\r\n*Phone:* {{ifempty(2.phone_number; \"N/A\")}}\r\n*Interest:* {{ifempty(2.service_interest; \"N/A\")}}\r\n*Source:* {{ifempty(2.source; \"Unknown\")}}\r\n*Request:* {{ifempty(trim(2.request); \"Empty\")}}\r\n\r\nSkipped Airtable lookup and CRM creation due to missing or malformed email format.\n",
+                "parse": false,
+                "mrkdwn": true,
+                "channel": "<PUT_YOUR_SLACK_CHANNEL_ID>",
+                "channelType": "public",
+                "channelWType": "list"
+              },
+              "metadata": {
+                "designer": {
+                  "x": 709,
+                  "y": 911
+                },
+                "setupValidation": {
+                  "result": {
+                    "valid": true,
+                    "fields": []
+                  },
+                  "version": 1,
+                  "configuration": "6abdce749070e466"
+                },
+                "restore": {
+                  "expect": {
+                    "parse": {
+                      "mode": "chose"
+                    },
+                    "mrkdwn": {
+                      "mode": "chose"
+                    },
+                    "channel": {
+                      "mode": "chose",
+                      "label": "all-automate"
+                    },
+                    "link_names": {
+                      "mode": "chose"
+                    },
+                    "channelType": {
+                      "label": "Public channel"
+                    },
+                    "channelWType": {
+                      "label": "Select from the list"
+                    },
+                    "unfurl_links": {
+                      "mode": "chose"
+                    },
+                    "unfurl_media": {
+                      "mode": "chose"
+                    },
+                    "reply_broadcast": {
+                      "mode": "chose"
+                    }
+                  },
+                  "parameters": {}
+                },
+                "parameters": [
+                  {
+                    "name": "__IMTCONN__",
+                    "type": "account:slack2,slack3",
+                    "label": "Connection",
+                    "required": true
+                  }
+                ],
+                "expect": [
+                  {
+                    "name": "channelWType",
+                    "type": "select",
+                    "label": "Enter a channel ID or name",
+                    "required": true,
+                    "validate": {
+                      "enum": [
+                        "manualy",
+                        "list"
+                      ]
+                    }
+                  },
+                  {
+                    "name": "text",
+                    "type": "text",
+                    "label": "Text"
+                  },
+                  {
+                    "name": "blocks",
+                    "type": "text",
+                    "label": "Blocks"
+                  },
+                  {
+                    "name": "thread_ts",
+                    "type": "text",
+                    "label": "Thread message ID (time stamp)"
+                  },
+                  {
+                    "name": "reply_broadcast",
+                    "type": "boolean",
+                    "label": "Reply broadcast"
+                  },
+                  {
+                    "name": "link_names",
+                    "type": "boolean",
+                    "label": "Link names"
+                  },
+                  {
+                    "name": "parse",
+                    "type": "boolean",
+                    "label": "Parse message text"
+                  },
+                  {
+                    "name": "mrkdwn",
+                    "type": "boolean",
+                    "label": "Use markdown"
+                  },
+                  {
+                    "name": "unfurl_links",
+                    "type": "boolean",
+                    "label": "Unfurl primarily text-based content"
+                  },
+                  {
+                    "name": "unfurl_media",
+                    "type": "boolean",
+                    "label": "Unfurl media content"
+                  },
+                  {
+                    "name": "icon_emoji",
+                    "type": "text",
+                    "label": "Icon emoji"
+                  },
+                  {
+                    "name": "icon_url",
+                    "type": "url",
+                    "label": "Icon url"
+                  },
+                  {
+                    "name": "username",
+                    "type": "text",
+                    "label": "User name"
+                  },
+                  {
+                    "name": "channelType",
+                    "type": "select",
+                    "label": "Channel type",
+                    "required": true,
+                    "validate": {
+                      "enum": [
+                        "public",
+                        "private",
+                        "im",
+                        "mpim"
+                      ]
+                    }
+                  },
+                  {
+                    "name": "channel",
+                    "type": "select",
+                    "label": "Public channel",
+                    "required": true
+                  }
+                ]
+              },
+              "onerror": [
+                {
+                  "id": 35,
+                  "module": "builtin:Break",
+                  "version": 1,
+                  "parameters": {},
+                  "mapper": {
+                    "count": "3",
+                    "retry": true,
+                    "interval": "1"
+                  },
+                  "metadata": {
+                    "designer": {
+                      "x": 980,
+                      "y": 916
+                    },
+                    "setupValidation": {
+                      "result": {
+                        "valid": true,
+                        "fields": []
+                      },
+                      "version": 1,
+                      "configuration": "325dc316fc07dabd"
+                    },
+                    "restore": {
+                      "expect": {
+                        "retry": {
+                          "mode": "chose"
+                        }
+                      }
+                    },
+                    "expect": [
+                      {
+                        "name": "retry",
+                        "type": "boolean",
+                        "label": "Retry automatically",
+                        "required": true
+                      },
+                      {
+                        "name": "count",
+                        "type": "uinteger",
+                        "label": "Number of retries",
+                        "required": true,
+                        "validate": {
+                          "max": 10000,
+                          "min": 1
+                        }
+                      },
+                      {
+                        "name": "interval",
+                        "type": "uinteger",
+                        "label": "Minutes between retries",
+                        "required": true,
+                        "validate": {
+                          "max": 44640,
+                          "min": 1
+                        }
+                      }
+                    ]
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "flow": [
+            {
+              "id": 36,
+              "module": "google-email:sendAnEmail",
+              "version": 4,
+              "parameters": {},
+              "filter": {
+                "name": "Incomplete submission",
+                "conditions": [
+                  [
+                    {
+                      "a": "{{lower(trim(2.email))}}",
+                      "b": "^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$",
+                      "o": "text:pattern"
+                    },
+                    {
+                      "a": "{{length(trim(2.request))}}",
+                      "b": "10",
+                      "o": "number:less"
+                    }
+                  ]
+                ]
+              },
+              "mapper": {
+                "to": [
+                  "{{2.email}}"
+                ],
+                "content": "<table width=\"100%\" cellpadding=\"0\" cellspacing=\"0\" style=\"background-color:#f6f5f0;padding:28px 12px;font-family:Georgia,Times New Roman,serif;\">\r\n  <tr>\r\n    <td align=\"center\">\r\n      <table width=\"540\" cellpadding=\"0\" cellspacing=\"0\" style=\"max-width:540px;width:100%;background-color:#fffdf9;border:1px solid #e6e2d8;border-radius:8px;overflow:hidden;\">\r\n        <tr>\r\n          <td style=\"padding:28px 28px 12px 28px;color:#1f2924;\">\r\n            <p style=\"margin:0 0 6px 0;font-family:Arial,sans-serif;font-size:11px;letter-spacing:1.4px;text-transform:uppercase;color:#9a5b13;font-weight:700;\">\r\n              Action Required\r\n            </p>\r\n            <h1 style=\"margin:0;font-size:24px;font-weight:normal;line-height:1.3;color:#16201b;\">\r\n              Please complete your submission, {{ifempty(2.full_name; \"there\")}}.\r\n            </h1>\r\n          </td>\r\n        </tr>\r\n        <tr>\r\n          <td style=\"padding:8px 28px 24px 28px;font-family:Arial,sans-serif;font-size:15px;line-height:1.65;color:#37413c;\">\r\n            <p style=\"margin:0 0 16px 0;\">\r\n              Thanks for reaching out! It looks like your submission was missing a few required details (such as your name, service interest, or a brief request message), so we weren't able to log it in our system just yet.\r\n            </p>\r\n            <table width=\"100%\" cellpadding=\"0\" cellspacing=\"0\" style=\"margin:18px 0;\">\r\n              <tr>\r\n                <td style=\"background-color:#fdf6ec;border-left:3px solid #9a5b13;padding:12px 16px;font-size:14px;color:#6e3f0b;\">\r\n                  Status: Not logged — please resubmit with all required fields filled out.\r\n                </td>\r\n              </tr>\r\n            </table>\r\n            <p style=\"margin:0 0 18px 0;\">\r\n              Once we receive your complete submission, our team will get back to you right away.\r\n            </p>\r\n            <p style=\"margin:0;color:#16201b;\">\r\n              Best regards,<br>\r\n              <strong><PUT_YOUR_COMPANY_NAME></strong>\r\n            </p>\r\n          </td>\r\n        </tr>\r\n        <tr>\r\n          <td style=\"background-color:#f0ede4;padding:12px 28px;font-family:Arial,sans-serif;font-size:11px;color:#6b706c;\">\r\n            Automated notice — no record was created for this incomplete submission.\r\n          </td>\r\n        </tr>\r\n      </table>\r\n    </td>\r\n  </tr>\r\n</table>\r\n",
+                "subject": "Action needed: Please complete your inquiry",
+                "bodyType": "rawHtml"
+              },
+              "metadata": {
+                "designer": {
+                  "x": 591,
+                  "y": 1286
+                },
+                "setupValidation": {
+                  "result": {
+                    "valid": true,
+                    "fields": []
+                  },
+                  "version": 1,
+                  "configuration": "a9554098083621b8"
+                },
+                "restore": {
+                  "expect": {
+                    "cc": {
+                      "mode": "chose"
+                    },
+                    "to": {
+                      "mode": "chose",
+                      "items": [
+                        null
+                      ]
+                    },
+                    "bcc": {
+                      "mode": "chose"
+                    },
+                    "from": {
+                      "mode": "chose"
+                    },
+                    "bodyType": {
+                      "label": "Raw HTML"
+                    },
+                    "attachments": {
+                      "mode": "chose"
+                    },
+                    "emailHeaders": {
+                      "mode": "chose"
+                    }
+                  },
+                  "parameters": {}
+                },
+                "parameters": [
+                  {
+                    "name": "__IMTCONN__",
+                    "type": "account:google-email",
+                    "label": "Connection",
+                    "required": true
+                  }
+                ],
+                "expect": [
+                  {
+                    "name": "to",
+                    "spec": {
+                      "name": "value",
+                      "type": "email",
+                      "label": "Recipient email address",
+                      "required": true,
+                      "validate": true
+                    },
+                    "type": "array",
+                    "label": "To",
+                    "required": true
+                  },
+                  {
+                    "name": "subject",
+                    "type": "text",
+                    "label": "Subject"
+                  },
+                  {
+                    "name": "bodyType",
+                    "type": "select",
+                    "label": "Body type",
+                    "required": true,
+                    "validate": {
+                      "enum": [
+                        "rawHtml",
+                        "collection"
+                      ]
+                    }
+                  },
+                  {
+                    "name": "attachments",
+                    "spec": {
+                      "name": "value",
+                      "spec": [
+                        {
+                          "name": "filename",
+                          "type": "filename",
+                          "label": "File name",
+                          "required": true,
+                          "semantic": "file:name"
+                        },
+                        {
+                          "name": "data",
+                          "type": "buffer",
+                          "label": "Data",
+                          "required": true,
+                          "semantic": "file:data"
+                        }
+                      ],
+                      "type": "collection",
+                      "label": "Attachment"
+                    },
+                    "type": "array",
+                    "label": "Attachments"
+                  },
+                  {
+                    "name": "from",
+                    "type": "select",
+                    "label": "From"
+                  },
+                  {
+                    "name": "cc",
+                    "spec": {
+                      "name": "value",
+                      "type": "email",
+                      "label": "Recipient email address"
+                    },
+                    "type": "array",
+                    "label": "CC recipients"
+                  },
+                  {
+                    "name": "bcc",
+                    "spec": {
+                      "name": "value",
+                      "type": "email",
+                      "label": "Recipient email address"
+                    },
+                    "type": "array",
+                    "label": "BCC recipients"
+                  },
+                  {
+                    "name": "emailHeaders",
+                    "spec": {
+                      "name": "value",
+                      "spec": [
+                        {
+                          "name": "key",
+                          "type": "text",
+                          "label": "Key",
+                          "required": true
+                        },
+                        {
+                          "name": "value",
+                          "type": "text",
+                          "label": "Value"
+                        }
+                      ],
+                      "type": "collection",
+                      "label": "Email header"
+                    },
+                    "type": "array",
+                    "label": "Additional email headers"
+                  },
+                  {
+                    "name": "content",
+                    "type": "text",
+                    "label": "Content"
+                  }
+                ]
+              },
+              "onerror": [
+                {
+                  "id": 39,
+                  "module": "builtin:Break",
+                  "version": 1,
+                  "parameters": {},
+                  "mapper": {
+                    "count": "3",
+                    "retry": true,
+                    "interval": "1"
+                  },
+                  "metadata": {
+                    "designer": {
+                      "x": 782,
+                      "y": 1505
+                    },
+                    "setupValidation": {
+                      "result": {
+                        "valid": true,
+                        "fields": []
+                      },
+                      "version": 1,
+                      "configuration": "325dc316fc07dabd"
+                    },
+                    "restore": {
+                      "expect": {
+                        "retry": {
+                          "mode": "chose"
+                        }
+                      }
+                    },
+                    "expect": [
+                      {
+                        "name": "retry",
+                        "type": "boolean",
+                        "label": "Retry automatically",
+                        "required": true
+                      },
+                      {
+                        "name": "count",
+                        "type": "uinteger",
+                        "label": "Number of retries",
+                        "required": true,
+                        "validate": {
+                          "max": 10000,
+                          "min": 1
+                        }
+                      },
+                      {
+                        "name": "interval",
+                        "type": "uinteger",
+                        "label": "Minutes between retries",
+                        "required": true,
+                        "validate": {
+                          "max": 44640,
+                          "min": 1
+                        }
+                      }
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "id": 38,
+              "module": "slack:CreateMessage",
+              "version": 4,
+              "parameters": {},
+              "mapper": {
+                "text": "📝 *Incomplete Lead Submission — Resubmission Requested*\r\n\r\n*Name:* {{ifempty(2.full_name; \"N/A\")}}\r\n*Email:* {{ifempty(2.email; \"N/A\")}}\r\n*Phone:* {{ifempty(2.phone_number; \"N/A\")}}\r\n*Interest:* {{ifempty(2.service_interest; \"N/A\")}}\r\n*Source:* {{ifempty(2.source; \"Unknown\")}}\r\n*Request:* {{ifempty(trim(2.request); \"Empty\")}}\r\n\r\nSkipped CRM creation because the request message was missing or under 10 characters. Sent the automated resubmission email to the lead.\r\n",
+                "parse": false,
+                "mrkdwn": true,
+                "channel": "<PUT_YOUR_SLACK_CHANNEL_ID>",
+                "channelType": "public",
+                "channelWType": "list"
+              },
+              "metadata": {
+                "designer": {
+                  "x": 948,
+                  "y": 1285
+                },
+                "setupValidation": {
+                  "result": {
+                    "valid": true,
+                    "fields": []
+                  },
+                  "version": 1,
+                  "configuration": "9e35dd3bc1063784"
+                },
+                "restore": {
+                  "expect": {
+                    "parse": {
+                      "mode": "chose"
+                    },
+                    "mrkdwn": {
+                      "mode": "chose"
+                    },
+                    "channel": {
+                      "mode": "chose",
+                      "label": "all-automate"
+                    },
+                    "link_names": {
+                      "mode": "chose"
+                    },
+                    "channelType": {
+                      "label": "Public channel"
+                    },
+                    "channelWType": {
+                      "label": "Select from the list"
+                    },
+                    "unfurl_links": {
+                      "mode": "chose"
+                    },
+                    "unfurl_media": {
+                      "mode": "chose"
+                    },
+                    "reply_broadcast": {
+                      "mode": "chose"
+                    }
+                  },
+                  "parameters": {}
+                },
+                "parameters": [
+                  {
+                    "name": "__IMTCONN__",
+                    "type": "account:slack2,slack3",
+                    "label": "Connection",
+                    "required": true
+                  }
+                ],
+                "expect": [
+                  {
+                    "name": "channelWType",
+                    "type": "select",
+                    "label": "Enter a channel ID or name",
+                    "required": true,
+                    "validate": {
+                      "enum": [
+                        "manualy",
+                        "list"
+                      ]
+                    }
+                  },
+                  {
+                    "name": "text",
+                    "type": "text",
+                    "label": "Text"
+                  },
+                  {
+                    "name": "blocks",
+                    "type": "text",
+                    "label": "Blocks"
+                  },
+                  {
+                    "name": "thread_ts",
+                    "type": "text",
+                    "label": "Thread message ID (time stamp)"
+                  },
+                  {
+                    "name": "reply_broadcast",
+                    "type": "boolean",
+                    "label": "Reply broadcast"
+                  },
+                  {
+                    "name": "link_names",
+                    "type": "boolean",
+                    "label": "Link names"
+                  },
+                  {
+                    "name": "parse",
+                    "type": "boolean",
+                    "label": "Parse message text"
+                  },
+                  {
+                    "name": "mrkdwn",
+                    "type": "boolean",
+                    "label": "Use markdown"
+                  },
+                  {
+                    "name": "unfurl_links",
+                    "type": "boolean",
+                    "label": "Unfurl primarily text-based content"
+                  },
+                  {
+                    "name": "unfurl_media",
+                    "type": "boolean",
+                    "label": "Unfurl media content"
+                  },
+                  {
+                    "name": "icon_emoji",
+                    "type": "text",
+                    "label": "Icon emoji"
+                  },
+                  {
+                    "name": "icon_url",
+                    "type": "url",
+                    "label": "Icon url"
+                  },
+                  {
+                    "name": "username",
+                    "type": "text",
+                    "label": "User name"
+                  },
+                  {
+                    "name": "channelType",
+                    "type": "select",
+                    "label": "Channel type",
+                    "required": true,
+                    "validate": {
+                      "enum": [
+                        "public",
+                        "private",
+                        "im",
+                        "mpim"
+                      ]
+                    }
+                  },
+                  {
+                    "name": "channel",
+                    "type": "select",
+                    "label": "Public channel",
+                    "required": true
+                  }
+                ]
+              },
+              "onerror": [
+                {
+                  "id": 41,
+                  "module": "builtin:Break",
+                  "version": 1,
+                  "parameters": {},
+                  "mapper": {
+                    "count": "3",
+                    "retry": true,
+                    "interval": "1"
+                  },
+                  "metadata": {
+                    "designer": {
+                      "x": 1148,
+                      "y": 1479
+                    },
+                    "setupValidation": {
+                      "result": {
+                        "valid": true,
+                        "fields": []
+                      },
+                      "version": 1,
+                      "configuration": "325dc316fc07dabd"
+                    },
+                    "restore": {
+                      "expect": {
+                        "retry": {
+                          "mode": "chose"
+                        }
+                      }
+                    },
+                    "expect": [
+                      {
+                        "name": "retry",
+                        "type": "boolean",
+                        "label": "Retry automatically",
+                        "required": true
+                      },
+                      {
+                        "name": "count",
+                        "type": "uinteger",
+                        "label": "Number of retries",
+                        "required": true,
+                        "validate": {
+                          "max": 10000,
+                          "min": 1
+                        }
+                      },
+                      {
+                        "name": "interval",
+                        "type": "uinteger",
+                        "label": "Minutes between retries",
+                        "required": true,
+                        "validate": {
+                          "max": 44640,
+                          "min": 1
+                        }
+                      }
+                    ]
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "metadata": {
+    "instant": true,
+    "version": 1,
+    "scenario": {
+      "roundtrips": 1,
+      "maxErrors": 3,
+      "autoCommit": true,
+      "autoCommitTriggerLast": true,
+      "sequential": false,
+      "slots": null,
+      "confidential": false,
+      "dataloss": false,
+      "dlq": true,
+      "freshVariables": false
+    },
+    "designer": {
+      "orphans": []
+    },
+    "zone": "eu1.make.com",
+    "notes": [
+      {
+        "moduleIds": [
+          34
+        ],
+        "content": "<p>Intake Validation Guard:</p><p>Payloads with missing or malformed email addresses are filtered out before Airtable search/deduplication to prevent empty lookups and broken formula queries. Validated emails are normalized with lower(trim()) before matching.</p><p></p>",
+        "isFilterNote": true,
+        "metadata": {
+          "color": "#9138FE"
+        }
+      }
+    ]
+  }
+}
