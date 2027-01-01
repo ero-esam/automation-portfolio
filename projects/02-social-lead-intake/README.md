@@ -46,13 +46,15 @@ flowchart TD
 - [TESTS.md](tests/TESTS.md): the nine test cases and their expected outcomes
 - [TEST_RESULTS.md](tests/TEST_RESULTS.md): what happened on each run
 - [tests/hoppscotch/](tests/hoppscotch/): the Hoppscotch collection used to send the test requests
-- [docs/](docs/): a summary for each test
+- [docs/](docs/): a summary and a screenshots document for each test
 - [evidence/](evidence/): screenshots and the link to the raw recording
 
 ## Full documentation
 
 - [Project documentation (PDF)](overview/social_lead_intake_project_documentation.pdf)
-- [Demonstration recording: timestamps (PDF)](evidence/Video_Timestamps.pdf)
+- [Demonstration recording: timestamps (PDF)](evidence/social_lead_intake_video_timestamps.pdf)
+
+![Full workflow](overview/social_lead_intake_workflow_full_scenario.png)
 
 ## Limitations
 
@@ -63,13 +65,13 @@ flowchart TD
 
 | Path | Contents |
 |---|---|
-| `overview/` | Full project documentation |
+| `overview/` | Full project documentation and the workflow screenshot |
 | `scenario/scenario-export.json` | Make blueprint, with secrets removed |
-| `scenario/placeholders.md` | The values to replace before importing the scenario |
+| `scenario/social_lead_intake_placeholders.pdf` | The values to replace before importing the scenario |
 | `tests/TESTS.md` | Test cases |
 | `tests/TEST_RESULTS.md` | Results for each test |
 | `tests/hoppscotch/` | Hoppscotch collection with the nine requests |
-| `docs/` | Summary for each test |
+| `docs/` | Summary and screenshots document for each test |
 | `evidence/` | Screenshots, the recording link and the timestamps PDF |
 
 ## Reuse

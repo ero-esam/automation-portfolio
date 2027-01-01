@@ -1,0 +1,205 @@
+{
+  "v": 12,
+  "name": "Social Lead Intake Tests",
+  "folders": [],
+  "requests": [
+    {
+      "v": "17",
+      "endpoint": "<PUT_YOUR_WEBHOOK_URL>",
+      "name": "Test 01 — FacebookPriority",
+      "params": [],
+      "headers": [],
+      "method": "POST",
+      "auth": {
+        "authType": "inherit",
+        "authActive": true
+      },
+      "preRequestScript": "",
+      "testScript": "",
+      "body": {
+        "contentType": "application/json",
+        "body": "{\n  \"full_name\": \"Hannah Miller\",\n  \"email\": \"hannah.miller.test01@example.com\",\n  \"phone_number\": \"+1-555-0142\",\n  \"source\": \"facebook\",\n  \"service_interest\": \"Consultation\"\n}\n"
+      },
+      "requestVariables": [],
+      "responses": {},
+      "description": null
+    },
+    {
+      "v": "17",
+      "endpoint": "<PUT_YOUR_WEBHOOK_URL>",
+      "name": "Test 02 — InstagramPriority",
+      "params": [],
+      "headers": [],
+      "method": "POST",
+      "auth": {
+        "authType": "inherit",
+        "authActive": true
+      },
+      "preRequestScript": "",
+      "testScript": "",
+      "body": {
+        "contentType": "application/json",
+        "body": "{\n  \"full_name\": \"Devon Brooks\",\n  \"email\": \"devon.brooks.test02@example.com\",\n  \"phone_number\": \"+1-555-0168\",\n  \"source\": \"Instagram\",\n  \"service_interest\": \"Consultation\"\n}"
+      },
+      "requestVariables": [],
+      "responses": {},
+      "description": null
+    },
+    {
+      "v": "17",
+      "endpoint": "<PUT_YOUR_WEBHOOK_URL>",
+      "name": "Test 03 — FacebookStandard",
+      "params": [],
+      "headers": [],
+      "method": "POST",
+      "auth": {
+        "authType": "inherit",
+        "authActive": true
+      },
+      "preRequestScript": "",
+      "testScript": "",
+      "body": {
+        "contentType": "application/json",
+        "body": "{\n  \"full_name\": \"Claire Bennett\",\n  \"email\": \"claire.bennett.test03@example.com\",\n  \"phone_number\": \"+1-555-0194\",\n  \"source\": \"Facebook\",\n  \"service_interest\": \"pricing inquiry\"\n}\n"
+      },
+      "requestVariables": [],
+      "responses": {},
+      "description": null
+    },
+    {
+      "v": "17",
+      "endpoint": "<PUT_YOUR_WEBHOOK_URL>",
+      "name": "Test 04 — InstagramStandard",
+      "params": [],
+      "headers": [],
+      "method": "POST",
+      "auth": {
+        "authType": "inherit",
+        "authActive": true
+      },
+      "preRequestScript": "",
+      "testScript": "",
+      "body": {
+        "contentType": "application/json",
+        "body": "{\n  \"full_name\": \"Marcus Hayes\",\n  \"email\": \"marcus.hayes.test04@example.com\",\n  \"phone_number\": \"+1-555-0127\",\n  \"source\": \"INSTAGRAM\",\n  \"service_interest\": \"product demo\"\n}\n"
+      },
+      "requestVariables": [],
+      "responses": {},
+      "description": null
+    },
+    {
+      "v": "17",
+      "endpoint": "<PUT_YOUR_WEBHOOK_URL>",
+      "name": "Test 05 — MissingFields",
+      "params": [],
+      "headers": [],
+      "method": "POST",
+      "auth": {
+        "authType": "inherit",
+        "authActive": true
+      },
+      "preRequestScript": "",
+      "testScript": "",
+      "body": {
+        "contentType": "application/json",
+        "body": "{\n  \"full_name\": \"Rachel Foster\",\n  \"email\": \"rachel.foster.test05@example.com\",\n  \"phone_number\": \"+1-555-0194\",\n  \"source\": \"instagram\",\n  \"service_interest\": \"Pricing Inquiry\",\n  \"request\": \"\"\n}\n\n"
+      },
+      "requestVariables": [],
+      "responses": {},
+      "description": null
+    },
+    {
+      "v": "17",
+      "endpoint": "<PUT_YOUR_WEBHOOK_URL>",
+      "name": "Test 06 — Duplicate",
+      "params": [],
+      "headers": [],
+      "method": "POST",
+      "auth": {
+        "authType": "inherit",
+        "authActive": true
+      },
+      "preRequestScript": "",
+      "testScript": "",
+      "body": {
+        "contentType": "application/json",
+        "body": "{\n  \"full_name\": \"Hannah Miller\",\n  \"email\": \"hannah.miller.test01@example.com\",\n  \"phone_number\": \"+1-555-0142\",\n  \"source\": \"facebook\",\n  \"service_interest\": \"Consultation\"\n}\n"
+      },
+      "requestVariables": [],
+      "responses": {},
+      "description": null
+    },
+    {
+      "v": "17",
+      "endpoint": "<PUT_YOUR_WEBHOOK_URL>",
+      "name": "Test 07 — DuplicateNormalised",
+      "params": [],
+      "headers": [],
+      "method": "POST",
+      "auth": {
+        "authType": "inherit",
+        "authActive": true
+      },
+      "preRequestScript": "",
+      "testScript": "",
+      "body": {
+        "contentType": "application/json",
+        "body": "{\n  \"full_name\": \"Hannah Miller\",\n  \"email\": \"  HANNAH.MILLER.TEST01@EXAMPLE.COM  \",\n  \"phone_number\": \"+1-555-0142\",\n  \"source\": \"Facebook\",\n  \"service_interest\": \"Consultation\"\n}\n"
+      },
+      "requestVariables": [],
+      "responses": {},
+      "description": null
+    },
+    {
+      "v": "17",
+      "endpoint": "<PUT_YOUR_WEBHOOK_URL>",
+      "name": "Test 08 — InvalidEmail",
+      "params": [],
+      "headers": [],
+      "method": "POST",
+      "auth": {
+        "authType": "inherit",
+        "authActive": true
+      },
+      "preRequestScript": "",
+      "testScript": "",
+      "body": {
+        "contentType": "application/json",
+        "body": "{\n  \"full_name\": \"Tyler Jenkins\",\n  \"email\": \"not-an-email\",\n  \"phone_number\": \"+1-555-0183\",\n  \"source\": \"instagram\",\n  \"service_interest\": \"Consultation\"\n}\n"
+      },
+      "requestVariables": [],
+      "responses": {},
+      "description": null
+    },
+    {
+      "v": "17",
+      "endpoint": "<PUT_YOUR_WEBHOOK_URL>",
+      "name": "Test 09 — Recovery",
+      "params": [],
+      "headers": [],
+      "method": "POST",
+      "auth": {
+        "authType": "inherit",
+        "authActive": true
+      },
+      "preRequestScript": "",
+      "testScript": "",
+      "body": {
+        "contentType": "application/json",
+        "body": "{\n  \"full_name\": \"Priya Raman\",\n  \"email\": \"priya.raman.test09@example.com\",\n  \"phone_number\": \"+1-555-0159\",\n  \"source\": \"Facebook\",\n  \"service_interest\": \"service quote\"\n}\n"
+      },
+      "requestVariables": [],
+      "responses": {},
+      "description": null
+    }
+  ],
+  "auth": {
+    "authType": "none",
+    "authActive": true
+  },
+  "headers": [],
+  "variables": [],
+  "description": "",
+  "preRequestScript": "",
+  "testScript": ""
+}
