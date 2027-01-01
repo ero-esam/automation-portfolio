@@ -50,7 +50,7 @@ You'll find some of my projects below. Each solves a different problem, so each 
 | # | Project | What it does |
 |---|---|---|
 | 01 | [AI Lead Scoring and Routing](projects/01-ai-lead-scoring/) | Scores each inbound enquiry by buyer intent and routes it |
-| 02 | [Social Lead Intake and Routing](projects/02-social-lead-intake/) | Validates social lead-form submissions, removes duplicates, routes priority and standard leads, and records every enquiry once |
+| 02 | [Social Lead Intake and Routing](projects/02-social-lead-intake/) | Validates social lead-form submissions, removes duplicates and routes each lead |
 | 03 | [Dental Clinic Lead Intake with AI Triage](projects/03-dental-intake-ai-triage/) | Triages clinic enquiries by urgency and records them automatically |
 | 04 | [Dental Patient Intake Engine](projects/04-dental-intake-hubspot/) | Validates, deduplicates and records patient enquiries in a CRM, with non-clinical summaries |
 | 05 | [Dental Enquiry Response Watchdog](projects/05-dental-enquiry-watchdog/) | Acknowledges enquiries, flags urgent ones and alerts the team if nobody replies in 30 minutes |

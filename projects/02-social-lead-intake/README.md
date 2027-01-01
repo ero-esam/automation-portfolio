@@ -8,7 +8,7 @@ Receives social lead form submissions, checks them, removes duplicates and route
 |---|---|
 | **Problem** | Social lead forms send enquiries at any hour. Repeat, incomplete and invalid submissions clutter the CRM, and consultation requests wait behind routine enquiries. |
 | **Result** | Each submission is validated, matched against existing leads, routed, notified and recorded. Consultation requests trigger an alert in the same run. |
-| **Stack** | Make · Airtable · Gmail · Slack · Hoppscotch (testing) |
+| **Stack** | Make · Airtable · Gmail · Slack |
 | **Data** | Invented test data only |
 
 ## Architecture
@@ -45,7 +45,6 @@ flowchart TD
 
 - [TESTS.md](tests/TESTS.md): the nine test cases and their expected outcomes
 - [TEST_RESULTS.md](tests/TEST_RESULTS.md): what happened on each run
-- [tests/hoppscotch/](tests/hoppscotch/): the Hoppscotch collection used to send the test requests
 - [docs/](docs/): a summary and a screenshots document for each test
 - [evidence/](evidence/): screenshots and the link to the raw recording
 
@@ -70,7 +69,6 @@ flowchart TD
 | `scenario/social_lead_intake_placeholders.pdf` | The values to replace before importing the scenario |
 | `tests/TESTS.md` | Test cases |
 | `tests/TEST_RESULTS.md` | Results for each test |
-| `tests/hoppscotch/` | Hoppscotch collection with the nine requests |
 | `docs/` | Summary and screenshots document for each test |
 | `evidence/` | Screenshots, the recording link and the timestamps PDF |
 
